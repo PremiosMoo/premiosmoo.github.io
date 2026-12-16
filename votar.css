@@ -223,3 +223,11 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
   .grid-nominados.frases.largas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
   .frases:not(.largas):has(.nominado:nth-child(7)) .nominado > span { padding-inline: 2px; font-size: 1.08rem; }
 }
+/* Once fotos: 4 + 4 + 3 en el ordenador; en el móvil, la que queda suelta va centrada */
+@media (min-width: 761px) {
+  .grid-nominados.fotos.muchas .nominado:first-child:nth-last-child(11),
+  .grid-nominados.fotos.muchas .nominado:first-child:nth-last-child(11) ~ .nominado { min-width: 21%; max-width: 27%; }
+}
+@media (max-width: 760px) {
+  .grid-nominados.fotos.muchas .nominado:last-child:nth-child(odd) { max-width: 62%; }
+}

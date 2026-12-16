@@ -740,6 +740,20 @@ const CATEGORIAS_VOTACION = {
   ],
 
   // Con foto: salen en grande. "forma" es ancho / alto de la foto
+  "Foto": [
+    { nombre: "Los Muertara", foto: "fotos/opciones/foto-1.jpg", forma: 1.320 },
+    { nombre: "Hermanos Cebolla", foto: "fotos/opciones/foto-2.jpg", forma: 0.851 },
+    { nombre: "Foto de 45 pavos", foto: "fotos/opciones/foto-3.jpg", forma: 1.522 },
+    { nombre: "El enemigo invisible", foto: "fotos/opciones/foto-4.jpg", forma: 1.306 },
+    { nombre: "Isidro el monje", foto: "fotos/opciones/foto-5.jpg", forma: 1.349 },
+    { nombre: "Sobi qui sobi", foto: "fotos/opciones/foto-6.jpg", forma: 1.347 },
+    { nombre: "Hitlermara", foto: "fotos/opciones/foto-7.jpg", forma: 0.952 },
+    { nombre: "Charcada histórica", foto: "fotos/opciones/foto-8.jpg", forma: 1.345 },
+    { nombre: "Pareja sexy", foto: "fotos/opciones/foto-9.jpg", forma: 1.350 },
+    { nombre: "Graduación + Mario gitano", foto: "fotos/opciones/foto-10.jpg", forma: 0.931 },
+    { nombre: "La abuela Isidro", foto: "fotos/opciones/foto-11.jpg", forma: 1.049 }
+  ],
+
   "Fail del año": [
     { nombre: "Complejo árabe en Pisa", foto: "fotos/opciones/fail-1.jpg", forma: 1.334 },
     { nombre: "La patada voladora", foto: "fotos/opciones/fail-2.jpg", forma: 1.503 },
@@ -799,7 +813,7 @@ const CATEGORIAS_VOTACION = {
     { nombre: "A las 3 cierran la barra a las 3", video: "videos/votar/7.mp4", poster: "videos/votar/7.jpg", forma: 0.562 }
   ]
 
-  // PENDIENTES: Personaje de Erasmus, Foto, Mejor momento del año (y Mensaje, por confirmar).
+  // PENDIENTES: Personaje de Erasmus, Mejor momento del año (y Mensaje, por confirmar).
 };
 
 
