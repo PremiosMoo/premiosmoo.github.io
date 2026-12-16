@@ -17,10 +17,12 @@ export function el(tag,clase = "", contenido = "") {
   return nodo;
 }
 
-// Cada persona vota a dos por categoría. Se guardan juntos, en una fila: "Pol + Isa"
-export const VOTOS_POR_CATEGORIA = 2;
-export const unirVotos = nombres => nombres.join(" + ");
-export const separarVotos = voto => voto ? [...new Set(voto.split(" + "))] : [];
+// A cuántos vota cada persona por categoría. Se guardan juntos, en una fila: "Pol · Isa · Manu"
+// Ningún nominado puede llevar " · " en el nombre, porque es lo que los separa.
+export const VOTOS_POR_CATEGORIA = 3;
+export const unirVotos = nombres => nombres.join(" · ");
+export const separarVotos = voto => voto ? [...new Set(voto.split(" · "))] : [];
+export const enLetras = n => ["cero", "uno", "dos", "tres", "cuatro", "cinco"][n] || String(n);
 
 const contarVotos = n => n === 1 ? "1 voto" : `${n} votos`;
 

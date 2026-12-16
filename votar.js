@@ -3,7 +3,7 @@
    Una categoría por pantalla y, al final, la papeleta para repasar.
    Guardar los votos es cosa de script.js; aquí solo se pasa de pantalla.
 ============================================================ */
-import { el, separarVotos, VOTOS_POR_CATEGORIA } from "./resultados.js";
+import { el, separarVotos, enLetras, VOTOS_POR_CATEGORIA } from "./resultados.js";
 
 // La pregunta y el color de cada categoría (el color es el del fondo de su dibujo)
 const ESTILO = {
@@ -105,7 +105,7 @@ export function irAPaso(destino, mover = true) {
   datos.wrapper.querySelector(".paso.activo h3")?.focus({ preventScroll: true });
 }
 
-/* "Elige a dos" va cambiando según lo que lleves marcado */
+/* "Elige a tres" va cambiando según lo que lleves marcado */
 function pintarCuenta(categoria) {
   const paso = [...datos.wrapper.querySelectorAll(".paso")].find(p => p.dataset.paso === categoria);
   const completa = Boolean(datos.voto(categoria));
@@ -113,11 +113,13 @@ function pintarCuenta(categoria) {
   const cuenta = paso.querySelector(".paso-cuenta");
   if (!cuenta) return;
   const faltan = VOTOS_POR_CATEGORIA - datos.elegidos(categoria);
-  cuenta.textContent = completa ? "Tus dos votos, listos" : faltan === 1 ? "Elige a uno más" : "Elige a dos";
+  cuenta.textContent = completa
+    ? `Tus ${enLetras(VOTOS_POR_CATEGORIA)} votos, listos`
+    : `Elige a ${enLetras(faltan)}${faltan < VOTOS_POR_CATEGORIA ? " más" : ""}`;
   cuenta.classList.toggle("lista", completa);
 }
 
-/* Al elegir los dos: se ve la marca un momento y pasa sola a la siguiente sin votar */
+/* Al elegirlos todos: se ve la marca un momento y pasa sola a la siguiente sin votar */
 export function trasVotar(categoria) {
   clearTimeout(espera);
   pintarCuenta(categoria);
@@ -174,7 +176,9 @@ function pintarPapeleta() {
     const dibujo = new Image();
     dibujo.src = datos.imagen(categoria);
     dibujo.alt = "";
-    const fila = el("button", "papeleta-fila", [dibujo, el("span", "", [el("small", "", categoria), el("strong", "", voto || (datos.elegidos(categoria) ? "Te falta elegir a uno" : "Sin votar"))])]);
+    const elegidos = datos.elegidos(categoria);
+    const estado = voto || (elegidos ? `Te falta elegir a ${enLetras(VOTOS_POR_CATEGORIA - elegidos)}` : "Sin votar");
+    const fila = el("button", "papeleta-fila", [dibujo, el("span", "", [el("small", "", categoria), el("strong", "", estado)])]);
     separarVotos(voto).map(nombre => datos.foto(categoria, nombre)).filter(Boolean)
       .forEach(src => fila.append(imagen(src, "papeleta-cara")));
     fila.type = "button";

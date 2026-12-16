@@ -2,7 +2,7 @@
    PREMIOS MOO — login, votos y resultados
 ============================================ */
 import {
-  el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos
+  el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
 } from "./resultados.js";
 import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js";
 
@@ -862,9 +862,9 @@ function getLoteVotacionActual() {
 ============================================ */
 
 const votacionWrapper = document.getElementById("votacionWrapper");
-const votosSeleccionados = {}; // {categoria: [nombre, nombre]}
+const votosSeleccionados = {}; // {categoria: [nombre, nombre, nombre]}
 
-// El voto de una categoría, solo si ya están elegidos todos: "Pol + Isa"
+// El voto de una categoría, solo si ya están elegidos todos: "Pol · Isa · Manu"
 function votoCompleto(categoria) {
   const elegidos = votosSeleccionados[categoria] || [];
   return elegidos.length === VOTOS_POR_CATEGORIA ? unirVotos(elegidos) : "";
@@ -983,7 +983,7 @@ function pintarVotacion(cerrados = {}) {
       // Activar controles de vídeo
       wireLightboxForVideos(card);
 
-      // Se eligen dos. Tocar uno elegido lo quita; con dos elegidos, uno nuevo entra por el primero.
+      // Tocar uno elegido lo quita; si ya están todos, uno nuevo entra por el primero.
       // Si el voto ya está enviado no se toca.
       card.addEventListener("click", () => {
         if (votoCerrado) return;
@@ -1045,7 +1045,7 @@ document.getElementById("enviarVotacion").addEventListener("click", async () => 
     const pendientes = abiertas.filter(cat => !votoCompleto(cat));
 
     if (pendientes.length) {
-      alert(`En cada categoría se vota a dos. Te falta en: ${pendientes.join(", ")}`);
+      alert(`En cada categoría se vota a ${enLetras(VOTOS_POR_CATEGORIA)}. Te falta en: ${pendientes.join(", ")}`);
       irAPaso(pendientes[0]);
       return;
     }
