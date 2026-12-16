@@ -764,7 +764,9 @@ const CATEGORIAS_VOTACION = {
     { nombre: "Aimara se tira como una drogata", foto: "fotos/opciones/fail-5.jpg", forma: 1.332 },
     { nombre: "Ruth y Lucas se estampan", foto: "fotos/opciones/fail-6.jpg", forma: 1.340 },
     { nombre: "Las fontaneras", foto: "fotos/opciones/fail-7.jpg", forma: 1.334 },
-    { nombre: "Lucas y Manu y la obsesión de las multas", foto: "fotos/opciones/fail-8.jpg", forma: 1.498 }
+    { nombre: "Lucas y Manu y la obsesión de las multas", foto: "fotos/opciones/fail-8.jpg", forma: 1.498 },
+    { nombre: "Pérdida del bus a Venecia", foto: "fotos/opciones/fail-9.jpg", forma: 1.837 },
+    { nombre: "Gitanos cazados en público", foto: "fotos/opciones/fail-10.jpg", forma: 1.842 }
   ],
 
   "Mejor momento del año": [
