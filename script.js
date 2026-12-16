@@ -1454,16 +1454,16 @@ window.addEventListener("click", (e) => {
 // DESCRIPCIONES DE PARTICIPANTES
 // ===============================
 const descripciones = {
-  "Pol": "Catalán borracho.",
-  "Asier": "Niño cebolla.",
-  "Manu": "El hombre que susurraba a las saunas.",
-  "Isa": "El árbol de las tinieblas.",
-  "Aimara": "La menos frita.",
-  "Burdallo": "Papi, me hago caca.",
-  "Lucas": "Las multas le tienen miedo.",
-  "Carlota": "JAJJAJAJAJAJAJAAJAJAAJAJAJAJAJAJAJAJAJAJJAJAJAJAJAJAJJAJAJAJAJAJAJAJAJAJAJAJJAJJAJAJA",
-  "Isidro": "Boniato boy.",
-  "Pepe": "Está hasta la polla de todos."
+  "Pol": "Catalán, borracho y putero extremo, y no siempre en ese orden. Sale de casa a por una cerveza y vuelve con tres números de teléfono y ningún recuerdo. Liga en catalán, en castellano, en italiano y por señas. Si en la discoteca lo pierdes de vista, no lo busques: está en la barra, prometiéndole amor eterno a una tía que ha conocido hace cuatro minutos.",
+  "Asier": "El niño cebolla: tiene más capas que nadie, y todas huelen a tacoburger. Bebe como un animal y come como dos. Su noche perfecta empieza con un cubata, sigue con otros seis y acaba a las cinco de la mañana abrazado a una tacoburger como si fuera el amor de su vida. Si lloras a su lado no es de pena, es por la cebolla.",
+  "Manu": "También llamado el niño sauna. Abre la boca y nadie está a salvo: suelta unas barbaridades que hacen callar a la mesa entera, y cuando crees que ya ha terminado, viene la siguiente. Los demás tienen un buen día; él lleva un prime interminable. Dicen que susurra a las saunas, y que las saunas le piden que pare.",
+  "Isa": "Isabel, alias la Chavelita. La capitana del barco: manda, organiza y nos riñe a todos, siempre, hayamos hecho algo o no. Tiene una mirada que te quita la borrachera de golpe. Nos quiere mucho, pero nos quiere matar más. Por fuera, un arbolito de Navidad; por dentro, el pinche árbol de las tinieblas.",
+  "Aimara": "La más frita del mundo, y mira que tiene competencia. Siempre nos metemos con ella, y siempre lo acabamos pagando, porque reparte patadas voladoras sin avisar y mete unas hostias como panes. Contra un patinete Dott pierde; contra cualquiera de nosotros, no ha perdido nunca. Acércate con cariño y con casco.",
+  "Burdallo": "Mario, nuestro papá. Nos guía, nos cuida y nos cuenta para que no falte nadie, aunque a partir de la quinta copa siempre le salimos el doble. Bebe como un padre en Nochebuena: con la camisa por fuera, abrazando a todo el mundo y repitiendo que la última y nos vamos. Nunca es la última. Maldito Burdichato, qué haríamos sin ti.",
+  "Lucas": "Dos copas y ya va borrachísimo; tres, y ya es tu mejor amigo, tu primo y tu abogado. Siempre se pasa de confianza, y si no, que se lo pregunten a Ruth y al patinete. Frenos no tiene, ni él ni el patinete. Las multas le tienen miedo, los bordillos le tienen respeto y las aceras de media Europa ya lo conocen por su nombre.",
+  "Carlota": "Carlota Cacota. Se ríe antes del chiste, durante el chiste y media hora después, cuando ya nadie se acuerda del chiste. Es la más bromista del grupo, y si tu cama está rara, tu ropa no aparece o hay algo congelado en la ventana, ha sido ella. La delata la carcajada: JAJAJAJAJAJA. Qué gilipollas es, y qué aburridos seríamos sin ella.",
+  "Isidro": "El puto niño boniato. Como buen tubérculo, crece a oscuras, encerrado en su cuarto y sin ver la luz del sol. ¿Qué hace ahí dentro tantas horas? Preferimos no preguntar, pero tiene el brazo derecho el doble de fuerte que el izquierdo. P. D.: le faltan unos calzoncillos. Si los ves, no los toques y avisa.",
+  "Pepe": "Está hasta la polla de todos, y se le nota. No sale de su casa el cabrón: lo hemos invitado a doscientos planes y ha ido a tres, uno de ellos por error. Eso sí, para grabarse un TikTok con Jimmy siempre tiene tiempo, luz y coreografía. Si quieres verlo, no lo llames: síguelo y dale a me gusta."
 };
 
 
