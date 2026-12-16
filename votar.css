@@ -233,3 +233,9 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
 }
 /* El fondo rojo se come el rojo del aviso y de la marca */
 .paso[style*="#d4482f"] { --rojo-moo: #0b0a08; }
+/* Vídeos en el ordenador: cuatro por fila, todos con la misma portada */
+@media (min-width: 761px) {
+  .grid-nominados.fotos:has(.btn-play) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grid-nominados.fotos:has(.btn-play) .nominado { max-width: none; }
+  .fotos:has(.btn-play) .nominado img { aspect-ratio: auto; height: clamp(120px, 21svh, 260px); object-position: 50% 35%; }
+}
