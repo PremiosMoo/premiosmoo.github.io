@@ -643,7 +643,6 @@ const categoryImages = {
   "MVP Budaviena": "fotos/categorias/mvp-budaviena.svg",
   "MVP Zadar": "fotos/categorias/mvp-zadar.svg",
   "MVP Pisa-Florencia": "fotos/categorias/mvp-pisaflorencia.svg",
-  "Personaje de Erasmus": "fotos/categorias/personaje.svg",
   "Mamá o papá del grupo": "fotos/categorias/mama.svg",
   "Palabra": "fotos/categorias/palabra2.svg",
   "Frase": "fotos/categorias/palabra.svg",
@@ -659,7 +658,6 @@ const categoryImages = {
   "Putero": "fotos/categorias/putero.svg",
   "Fomero": "fotos/categorias/fomero.svg",
   "Funado": "fotos/categorias/funado.svg",
-  "Mensaje": "fotos/categorias/mensaje.svg",
   "Dúo o trío": "fotos/categorias/duo.svg",
   "Mote": "fotos/categorias/mote.svg",
   "Cuñao": "fotos/categorias/cunao.svg",
@@ -830,7 +828,6 @@ const CATEGORIAS_VOTACION = {
     { nombre: "Guerra de limones", video: "videos/votar/9.mp4", poster: "videos/votar/9.jpg", forma: 1.793 }
   ]
 
-  // PENDIENTES: Personaje de Erasmus (y Mensaje, por confirmar).
 };
 
 
