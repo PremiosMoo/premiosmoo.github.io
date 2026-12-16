@@ -704,10 +704,20 @@ const CATEGORIAS_VOTACION = {
   "Putero": PERSONAS,
   "Fomero": PERSONAS,
   "Funado": PERSONAS,
-  "Cuñao": PERSONAS
+  "Cuñao": PERSONAS,
 
-  // PENDIENTES de decidir las opciones: Personaje de Erasmus, Palabra o frase, Vídeo, Foto,
-  // Fail del año, Mejor y Peor momento del año, Mensaje, Dúo o trío, Mote.
+  // Solo texto: salen como bocadillos
+  "Palabra o frase": [
+    { nombre: "Esto es legal" },
+    { nombre: "No dais tono" },
+    { nombre: "Bacon queso" },
+    { nombre: "Fritos" },
+    { nombre: "Hijaputez" },
+    { nombre: "Mejor físico" }
+  ]
+
+  // PENDIENTES: Personaje de Erasmus, Vídeo, Foto, Fail del año,
+  // Mejor y Peor momento del año, Dúo o trío, Mote (y Mensaje, por confirmar).
 };
 
 
@@ -720,7 +730,8 @@ const LOTE_VOTACION_1 = [];
 
 const LOTE_VOTACION_2 = [];
 
-const LOTE_VOTACION_3 = Object.keys(CATEGORIAS_VOTACION);   // todas a la vez
+// Todas a la vez, en el mismo orden que en la sección Categorías
+const LOTE_VOTACION_3 = Object.keys(categoryImages).filter(cat => CATEGORIAS_VOTACION[cat]);
 
 
 const LOTES_VOTACION = [LOTE_VOTACION_1, LOTE_VOTACION_2, LOTE_VOTACION_3];
@@ -768,6 +779,7 @@ function pintarVotacion(cerrados = {}) {
     const grid = document.createElement("div");
     grid.className = "grid-nominados";
     grid.classList.toggle("personas", nominados === PERSONAS);
+    grid.classList.toggle("frases", nominados.every(n => !n.foto && !n.video));
     grid.classList.toggle("cerrada", Boolean(votoCerrado));
 
     nominados.forEach((nom) => {
@@ -789,7 +801,7 @@ function pintarVotacion(cerrados = {}) {
             preload="metadata"
           ></video>
         `;
-      } else {
+      } else if (nom.cara || nom.foto) {
         mediaHTML = `<picture><img src="${nom.cara || nom.foto}" alt=""></picture>`;
       }
 

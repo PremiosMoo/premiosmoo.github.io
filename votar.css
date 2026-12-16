@@ -110,3 +110,27 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
   .personas .nominado picture { width: min(84%, 76px); }
   .personas .nominado > span { padding-top: 0; }
 }
+
+/* ---------- Opciones de solo texto: bocadillos ---------- */
+.grid-nominados.frases { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3svh, 34px) clamp(12px, 2vw, 26px); }
+.frases .nominado,
+.frases .nominado:hover,
+.frases .nominado.selected,
+.grid-nominados.frases.cerrada .nominado {
+  justify-content: center;
+  min-height: clamp(58px, 10svh, 112px);
+  border: 4px solid var(--negro);
+  border-radius: 18px;
+  background: var(--marfil);
+  color: var(--negro);
+  box-shadow: none;
+  transition: transform .25s var(--suave), opacity .25s;
+}
+.frases .nominado > span { flex: none; padding: 8px 14px; text-align: center; font: 400 clamp(1.3rem, min(2.5vw, 4.6svh), 2.3rem)/1.12 var(--titular); }
+.frases .nominado::after { content: ""; position: absolute; top: 100%; left: 28px; width: 26px; height: 18px; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.frases .nominado:nth-child(even)::after { left: auto; right: 28px; transform: scaleX(-1); }
+@media (hover: hover) { .grid-nominados.frases:not(.cerrada) .nominado:hover { transform: translateY(-4px) rotate(-1deg); background: var(--oro-claro); } }
+.frases .nominado:focus-visible { outline-color: var(--oro-claro); }
+.frases .nominado.selected, .grid-nominados.frases.cerrada .nominado.selected { background: var(--oro); transform: scale(1.04); }
+.frases .nominado.selected::before { content: "✓"; display: grid; place-items: center; top: -16px; left: -12px; width: 36px; height: 36px; background: var(--rojo-moo); color: #fff; font-size: 1.2rem; font-weight: 800; }
+.frases:has(.selected) .nominado:not(.selected) { opacity: .35; }
