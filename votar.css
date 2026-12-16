@@ -243,3 +243,7 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
 @media (min-width: 761px) {
   .grid-nominados.fotos.muchas:has(.nominado:nth-child(11)) { align-items: flex-start; }
 }
+/* Con nueve vídeos o más, cinco por fila */
+@media (min-width: 961px) {
+  .grid-nominados.fotos:has(.btn-play):has(.nominado:nth-child(9)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}

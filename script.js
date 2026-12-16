@@ -825,7 +825,9 @@ const CATEGORIAS_VOTACION = {
     { nombre: "Bianca se enfada", video: "videos/votar/8.mp4", poster: "videos/votar/8.jpg", forma: 0.562 },
     { nombre: "Los piojos y Sherlock Holmes", video: "videos/votar/6.mp4", poster: "videos/votar/6.jpg", forma: 0.558 },
     { nombre: "A las 3 cierran la barra a las 3", video: "videos/votar/7.mp4", poster: "videos/votar/7.jpg", forma: 0.562 },
-    { nombre: "Guerra de limones", video: "videos/votar/9.mp4", poster: "videos/votar/9.jpg", forma: 1.793 }
+    { nombre: "Guerra de limones", video: "videos/votar/9.mp4", poster: "videos/votar/9.jpg", forma: 1.793 },
+    { nombre: "Jodiendo a la pizzería", video: "videos/votar/10.mp4", poster: "videos/votar/10.jpg", forma: 1.78 },
+    { nombre: "Aimara contra el Dott", video: "videos/votar/11.mp4", poster: "videos/votar/11.jpg", forma: 0.562 }
   ]
 
 };
