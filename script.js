@@ -751,6 +751,19 @@ const CATEGORIAS_VOTACION = {
     { nombre: "Lucas y Manu y la obsesión de las multas", foto: "fotos/opciones/fail-8.jpg", forma: 1.498 }
   ],
 
+  "Peor momento del año": [
+    { nombre: "Esquís destructivos", foto: "fotos/opciones/peor-1.jpg", forma: 1.332 },
+    { nombre: "Puta torre de mierda en Florencia", foto: "fotos/opciones/peor-2.jpg", forma: 1.874 },
+    { nombre: "Los catalanes en Milenium", foto: "fotos/opciones/peor-3.jpg", forma: 1.832 },
+    { nombre: "Mortara borrachos", foto: "fotos/opciones/peor-4.jpg", forma: 2.459 },
+    { nombre: "Orquesta de Viena", foto: "fotos/opciones/peor-5.jpg", forma: 1.339 },
+    { nombre: "Tacaña free tour Viena", foto: "fotos/opciones/peor-6.jpg", forma: 1.549 },
+    { nombre: "Nacimiento de Sobi", foto: "fotos/opciones/peor-7.jpg", forma: 1.831 },
+    { nombre: "Durmiendo en un coche a -1000 grados", foto: "fotos/opciones/peor-8.jpg", forma: 1.822 },
+    { nombre: "Manu y Asier puestísimos", foto: "fotos/opciones/peor-9.jpg", forma: 1.814 },
+    { nombre: "La broma de mierda de las Bichotas", foto: "fotos/opciones/peor-10.jpg", forma: 1.819 }
+  ],
+
   "Dúo o trío": [
     { nombre: "Bichotas", foto: "fotos/opciones/duo-1.jpg", forma: 1.359 },
     { nombre: "Abejas reinas", foto: "fotos/opciones/duo-2.jpg", forma: 0.784 },
@@ -786,8 +799,7 @@ const CATEGORIAS_VOTACION = {
     { nombre: "A las 3 cierran la barra a las 3", video: "videos/votar/7.mp4", poster: "videos/votar/7.jpg", forma: 0.562 }
   ]
 
-  // PENDIENTES: Personaje de Erasmus, Foto,
-  // Mejor y Peor momento del año (y Mensaje, por confirmar).
+  // PENDIENTES: Personaje de Erasmus, Foto, Mejor momento del año (y Mensaje, por confirmar).
 };
 
 
