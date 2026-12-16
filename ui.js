@@ -86,7 +86,7 @@ function pintarProgreso() {
   const grupos = $$(".grid-nominados", votos);
   $("#votacionVacia").hidden = grupos.length > 0;
   $(".barra-voto").hidden = grupos.length === 0;
-  const hechos = grupos.filter(g => $(".selected", g)).length;
+  const hechos = grupos.filter(g => g.classList.contains("completa")).length;
   $("#progresoTexto").textContent = `${hechos} de ${grupos.length}`;
   $("#progresoBarra").style.transform = `scaleX(${grupos.length ? hechos / grupos.length : 0})`;
   $$(".nominado", votos).forEach(n => n.setAttribute("aria-pressed", String(n.classList.contains("selected"))));

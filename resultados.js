@@ -17,6 +17,11 @@ export function el(tag,clase = "", contenido = "") {
   return nodo;
 }
 
+// Cada persona vota a dos por categoría. Se guardan juntos, en una fila: "Pol + Isa"
+export const VOTOS_POR_CATEGORIA = 2;
+export const unirVotos = nombres => nombres.join(" + ");
+export const separarVotos = voto => voto ? [...new Set(voto.split(" + "))] : [];
+
 const contarVotos = n => n === 1 ? "1 voto" : `${n} votos`;
 
 // Cuenta una sola vez a cada persona por categoria (vale su ultimo voto)
@@ -31,7 +36,8 @@ function ultimosVotos(votos) {
 // [{ puesto, nombre, votantes }] ordenado. Si hay empate comparten puesto: 1, 1, 2, 3...
 function clasificar(votos) {
   const porOpcion = new Map();
-  votos.forEach(v => porOpcion.set(v.voto, [...(porOpcion.get(v.voto) || []), v.usuario]));
+  votos.forEach(v => separarVotos(v.voto).forEach(nombre =>
+    porOpcion.set(nombre, [...(porOpcion.get(nombre) || []), v.usuario])));
   const lista = [...porOpcion]
     .map(([nombre, votantes]) => ({ nombre, votantes: votantes.sort() }))
     .sort((a, b) => b.votantes.length - a.votantes.length || a.nombre.localeCompare(b.nombre));
@@ -123,7 +129,7 @@ export function pintarResultados(todos, contenedor) {
     cara.alt = "";
     cara.className = "res-foto";
     const ficha = el("details", "res-persona", [
-      el("summary", "", [cara, el("strong", "", persona), el("span", "", suyos.length ? contarVotos(suyos.length) : "Aún no ha votado")])
+      el("summary", "", [cara, el("strong", "", persona), el("span", "", suyos.length ? `${suyos.length} categorías` : "Aún no ha votado")])
     ]);
     ficha.append(el("ul", "", suyos.map(v => el("li", "", [el("span", "", v.categoria), el("strong", "", v.voto)]))));
     porPersona.append(ficha);
@@ -157,7 +163,7 @@ export function votosDeEjemplo() {
       ? ["Opción 1", "Opción 2", "Opción 3", "Opción 4"]
       : mezclarLista(personas).slice(0, 5);
     return personas.slice(0, 8).map(usuario => ({
-      usuario, categoria, voto: opciones[Math.floor(Math.random() ** 1.7 * opciones.length)]
+      usuario, categoria, voto: unirVotos(mezclarLista(opciones).slice(0, VOTOS_POR_CATEGORIA))
     }));
   });
 }

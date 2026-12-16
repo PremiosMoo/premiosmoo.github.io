@@ -1,7 +1,9 @@
 /* ============================================
    PREMIOS MOO — login, votos y resultados
 ============================================ */
-import { el, prepararResultados, pintarResultados, votosDeEjemplo } from "./resultados.js";
+import {
+  el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos
+} from "./resultados.js";
 import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
@@ -800,7 +802,13 @@ function getLoteVotacionActual() {
 ============================================ */
 
 const votacionWrapper = document.getElementById("votacionWrapper");
-const votosSeleccionados = {}; // {categoria: nombre}
+const votosSeleccionados = {}; // {categoria: [nombre, nombre]}
+
+// El voto de una categoría, solo si ya están elegidos todos: "Pol + Isa"
+function votoCompleto(categoria) {
+  const elegidos = votosSeleccionados[categoria] || [];
+  return elegidos.length === VOTOS_POR_CATEGORIA ? unirVotos(elegidos) : "";
+}
 
 // cerrados = { categoria: voto } ya enviados: se ven, pero no se pueden cambiar
 function pintarVotacion(cerrados = {}) {
@@ -860,7 +868,7 @@ function pintarVotacion(cerrados = {}) {
       card.setAttribute("role", "button");
       if (votoCerrado) {
         card.setAttribute("aria-disabled", "true");
-        card.classList.toggle("selected", nom.nombre === votoCerrado);
+        card.classList.toggle("selected", separarVotos(votoCerrado).includes(nom.nombre));
       } else {
         card.tabIndex = 0;
       }
@@ -914,21 +922,17 @@ function pintarVotacion(cerrados = {}) {
       // Activar controles de vídeo
       wireLightboxForVideos(card);
 
-      // SOLO 1 voto por categoría, y si ya está enviado no se toca
+      // Se eligen dos. Tocar uno elegido lo quita; con dos elegidos, uno nuevo entra por el primero.
+      // Si el voto ya está enviado no se toca.
       card.addEventListener("click", () => {
         if (votoCerrado) return;
-        const ya =card.classList.contains("selected");
-
-        // Desmarcar todos los de esa categoría
+        const antes = votosSeleccionados[categoria] || [];
+        const ahora = antes.includes(nom.nombre)
+          ? antes.filter(n => n !== nom.nombre)
+          : [...antes, nom.nombre].slice(-VOTOS_POR_CATEGORIA);
+        votosSeleccionados[categoria] = ahora;
         grid.querySelectorAll(".nominado")
-            .forEach(c => c.classList.remove("selected"));
-
-        if (ya) {
-          delete votosSeleccionados[categoria];
-        } else {
-          card.classList.add("selected");
-          votosSeleccionados[categoria] = nom.nombre;
-        }
+          .forEach(c => c.classList.toggle("selected", ahora.includes(c.dataset.nombre)));
         trasVotar(categoria);
       });
 
@@ -943,7 +947,8 @@ function pintarVotacion(cerrados = {}) {
     wrapper: votacionWrapper,
     categorias: categoriasActivas(),
     cerrados,
-    voto: categoria => cerrados[categoria] || votosSeleccionados[categoria],
+    voto: categoria => cerrados[categoria] || votoCompleto(categoria),
+    elegidos: categoria => (votosSeleccionados[categoria] || []).length,
     imagen: categoria => categoryImages[categoria] || DEFAULT_PLACA,
     foto: (categoria, nombre) => {
       const opcion = CATEGORIAS_VOTACION[categoria].find(o => o.nombre === nombre);
@@ -976,17 +981,17 @@ document.getElementById("enviarVotacion").addEventListener("click", async () => 
     // Se mira otra vez qué tiene ya cerrado, por si ha votado desde otro móvil
     const cerrados = await votosCerrados(usuario);
     const abiertas = categoriasActivas().filter(cat => !cerrados[cat]);
-    const pendientes = abiertas.filter(cat => !votosSeleccionados[cat]);
+    const pendientes = abiertas.filter(cat => !votoCompleto(cat));
 
     if (pendientes.length) {
-      alert(`Te falta votar en: ${pendientes.join(", ")}`);
+      alert(`En cada categoría se vota a dos. Te falta en: ${pendientes.join(", ")}`);
       irAPaso(pendientes[0]);
       return;
     }
     if (!abiertas.length) return;
     if (!confirm("¿Enviar tus votos? Después ya no se pueden cambiar.")) return;
 
-    await guardarVotos(usuario, abiertas.map(categoria => ({ categoria, voto: votosSeleccionados[categoria] })));
+    await guardarVotos(usuario, abiertas.map(categoria => ({ categoria, voto: votoCompleto(categoria) })));
     alert("Tus votos están enviados y cerrados.");
   } catch (err) {
     console.error(err);

@@ -3,7 +3,7 @@
    Una categoría por pantalla y, al final, la papeleta para repasar.
    Guardar los votos es cosa de script.js; aquí solo se pasa de pantalla.
 ============================================================ */
-import { el } from "./resultados.js";
+import { el, separarVotos, VOTOS_POR_CATEGORIA } from "./resultados.js";
 
 // La pregunta y el color de cada categoría (el color es el del fondo de su dibujo)
 const ESTILO = {
@@ -57,7 +57,8 @@ export function crearPaso(categoria, imagen, opciones, votoCerrado) {
   const paso = el("section", "paso", [
     dibujo,
     el("div", "paso-lado", [
-      el("div", "paso-titulo", [titulo, el("p", "", votoCerrado ? `Voto cerrado: ${votoCerrado}` : pregunta)]),
+      el("div", "paso-titulo", [titulo, el("p", "", votoCerrado ? `Votos cerrados: ${votoCerrado}` : pregunta),
+        ...(votoCerrado ? [] : [el("p", "paso-cuenta")])]),
       opciones
     ])
   ]);
@@ -73,7 +74,7 @@ export function montarPasos(nuevos) {
   clearTimeout(espera);
   datos = nuevos;
   tira.replaceChildren(...datos.categorias.map(categoria => {
-    const boton = el("button", "", [new Image()]);
+    const boton = el("button");
     boton.type = "button";
     boton.dataset.ir = categoria;
     boton.addEventListener("click", () => irAPaso(categoria));
@@ -88,6 +89,7 @@ export function montarPasos(nuevos) {
 export function irAPaso(destino, mover = true) {
   clearTimeout(espera);
   actual = destino;
+  datos.categorias.forEach(pintarCuenta);
   const enPapeleta = destino === PAPELETA;
   if (enPapeleta) pintarPapeleta();
   datos.wrapper.querySelectorAll(".paso").forEach(p => p.classList.toggle("activo", p.dataset.paso === destino));
@@ -103,24 +105,50 @@ export function irAPaso(destino, mover = true) {
   datos.wrapper.querySelector(".paso.activo h3")?.focus({ preventScroll: true });
 }
 
-/* Al tocar una opción: se ve la marca un momento y pasa sola a la siguiente sin votar */
+/* "Elige a dos" va cambiando según lo que lleves marcado */
+function pintarCuenta(categoria) {
+  const paso = [...datos.wrapper.querySelectorAll(".paso")].find(p => p.dataset.paso === categoria);
+  const completa = Boolean(datos.voto(categoria));
+  paso.querySelector(".grid-nominados").classList.toggle("completa", completa);
+  const cuenta = paso.querySelector(".paso-cuenta");
+  if (!cuenta) return;
+  const faltan = VOTOS_POR_CATEGORIA - datos.elegidos(categoria);
+  cuenta.textContent = completa ? "Tus dos votos, listos" : faltan === 1 ? "Elige a uno más" : "Elige a dos";
+  cuenta.classList.toggle("lista", completa);
+}
+
+/* Al elegir los dos: se ve la marca un momento y pasa sola a la siguiente sin votar */
 export function trasVotar(categoria) {
   clearTimeout(espera);
+  pintarCuenta(categoria);
   pintarTira();
   if (!datos.voto(categoria)) return;
   const i = datos.categorias.indexOf(categoria);
   const orden = [...datos.categorias.slice(i + 1), ...datos.categorias.slice(0, i)];
   espera = setTimeout(() => {
     if (actual === categoria) irAPaso(orden.find(c => !datos.voto(c)) || PAPELETA);
-  }, 650);
+  }, 750);
+}
+
+function imagen(src, clase = "") {
+  const img = new Image();
+  img.className = clase;
+  img.src = src;
+  img.alt = "";
+  return img;
+}
+
+// Las fotos de lo votado; si son frases sin foto, el dibujo de la categoría
+function caras(categoria, voto) {
+  const fotos = separarVotos(voto).map(nombre => datos.foto(categoria, nombre)).filter(Boolean);
+  return (fotos.length ? fotos : [datos.imagen(categoria)]).map(src => imagen(src));
 }
 
 /* La tira de arriba se va llenando con las caras que votas */
 function pintarTira() {
   tira.querySelectorAll("button").forEach(boton => {
     const categoria = boton.dataset.ir, voto = datos.voto(categoria), aqui = categoria === actual;
-    boton.firstChild.src = (voto && datos.foto(categoria, voto)) || datos.imagen(categoria);
-    boton.firstChild.alt = "";
+    boton.replaceChildren(...(voto ? caras(categoria, voto) : [imagen(datos.imagen(categoria))]));
     boton.classList.toggle("votada", Boolean(voto));
     boton.setAttribute("aria-label", `${categoria}: ${voto || "sin votar"}`);
     if (aqui) {
@@ -146,15 +174,9 @@ function pintarPapeleta() {
     const dibujo = new Image();
     dibujo.src = datos.imagen(categoria);
     dibujo.alt = "";
-    const fila = el("button", "papeleta-fila", [dibujo, el("span", "", [el("small", "", categoria), el("strong", "", voto || "Sin votar")])]);
-    const foto = voto && datos.foto(categoria, voto);
-    if (foto) {
-      const cara = new Image();
-      cara.className = "papeleta-cara";
-      cara.src = foto;
-      cara.alt = "";
-      fila.append(cara);
-    }
+    const fila = el("button", "papeleta-fila", [dibujo, el("span", "", [el("small", "", categoria), el("strong", "", voto || (datos.elegidos(categoria) ? "Te falta elegir a uno" : "Sin votar"))])]);
+    separarVotos(voto).map(nombre => datos.foto(categoria, nombre)).filter(Boolean)
+      .forEach(src => fila.append(imagen(src, "papeleta-cara")));
     fila.type = "button";
     fila.classList.toggle("falta", !voto);
     fila.addEventListener("click", () => irAPaso(categoria));

@@ -15,6 +15,9 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
 .tira-pasos .votada img, .tira-pasos [aria-current] img { opacity: 1; }
 .tira-pasos [aria-current] { border-color: var(--marfil); transform: scale(1.12); }
 
+.tira-pasos button { display: flex; overflow: hidden; }
+.tira-pasos img + img, .tira-pasos img:has(+ img) { flex: 1; width: 50%; min-width: 0; border-radius: 0; }
+
 /* ---------- Pantalla de una categoría ---------- */
 .paso { display: none; margin-top: 12px; background: var(--fondo); color: var(--negro); }
 .paso.oscuro { color: var(--marfil); }
@@ -41,7 +44,7 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
 .personas .nominado > span { flex: none; padding: 6px 0 0; text-align: center; font-size: 1.05rem; overflow-wrap: normal; }
 @media (hover: hover) { .grid-nominados.personas:not(.cerrada) .nominado:hover img { transform: scale(1.07); border-color: currentColor; } }
 .personas .nominado:focus-visible { outline-color: currentColor; }
-.personas:has(.selected) .nominado:not(.selected) { opacity: .35; }
+.personas.completa .nominado:not(.selected) { opacity: .35; }
 .personas .nominado.selected img { border-color: var(--rojo-moo); transform: scale(1.07); }
 .personas .nominado.selected::before { content: "✓"; display: grid; place-items: center; top: -2px; left: calc(50% + min(50%, 66px, 7svh) - 32px); width: 36px; height: 36px; background: var(--rojo-moo); color: #fff; font-size: 1.2rem; font-weight: 800; }
 .paso { --rojo-moo: #c93c24; }
@@ -75,7 +78,7 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
   .tira-pasos button { width: 46px; height: 46px; }
   .paso { margin-top: 8px; }
   .paso.activo { grid-template-columns: 1fr; grid-template-rows: auto 1fr; min-height: 0; }
-  .paso-dibujo { height: clamp(110px, calc(100svh - 630px), 240px); object-position: 50% 38%; contain: none; }
+  .paso-dibujo { height: clamp(90px, calc(100svh - 666px), 240px); object-position: 50% 38%; contain: none; }
   .paso-lado { justify-content: flex-start; gap: 12px; padding: 10px 10px 14px; }
   .paso-titulo { text-align: center; }
   .paso-titulo p { margin-top: 2px; }
@@ -133,7 +136,7 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
 .frases .nominado:focus-visible { outline-color: var(--oro-claro); }
 .frases .nominado.selected, .grid-nominados.frases.cerrada .nominado.selected { background: var(--oro); transform: scale(1.04); }
 .frases .nominado.selected::before { content: "✓"; display: grid; place-items: center; top: -16px; left: -12px; width: 36px; height: 36px; background: var(--rojo-moo); color: #fff; font-size: 1.2rem; font-weight: 800; }
-.frases:has(.selected) .nominado:not(.selected) { opacity: .35; }
+.frases.completa .nominado:not(.selected) { opacity: .35; }
 
 /* ---------- Opciones con foto: enteras y en grande ---------- */
 .paso.con-fotos.activo { display: block; min-height: 0; padding: clamp(12px, 1.6vw, 24px); }
@@ -160,7 +163,7 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
 .fotos .nominado:focus-visible { outline-color: var(--rojo-moo); }
 .fotos .nominado.selected, .grid-nominados.fotos.cerrada .nominado.selected { border-color: var(--rojo-moo); background: var(--rojo-moo); color: #fff; }
 .fotos .nominado.selected::before { content: "✓"; display: grid; place-items: center; top: 8px; left: 8px; width: 44px; height: 44px; background: var(--rojo-moo); color: #fff; font-size: 1.5rem; font-weight: 800; }
-.fotos:has(.selected) .nominado:not(.selected) { opacity: .4; }
+.fotos.completa .nominado:not(.selected) { opacity: .4; }
 .fotos .btn-zoom, .fotos .btn-expand { top: auto; bottom: 0; right: 0; width: 40px; height: 40px; }
 @media (max-width: 760px) {
   .grid-nominados.fotos { --alto: 132px; gap: 8px; }
@@ -195,4 +198,20 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
 @media (min-width: 761px) {
   .grid-nominados.fotos.muchas .nominado:nth-last-child(n + 1):nth-last-child(-n + 8):first-child,
   .grid-nominados.fotos.muchas .nominado:first-child:nth-last-child(8) ~ .nominado { min-width: 21%; }
+}
+/* Cuántos te faltan por elegir */
+.paso-titulo .paso-cuenta { display: table; margin-top: 8px; padding: 2px 12px; background: var(--rojo-moo); color: #fff; font-size: 1rem; font-weight: 800; line-height: 1.5; }
+.paso-titulo .paso-cuenta.lista { background: var(--negro); color: var(--oro-claro); }
+.papeleta-fila .papeleta-cara + .papeleta-cara { margin-left: -24px; border: 2px solid #fff; }
+@media (max-width: 760px) {
+  .paso-titulo .paso-cuenta { margin: 6px auto 0; font-size: .95rem; }
+  .con-fotos .paso-titulo .paso-cuenta { margin-left: 0; }
+}
+@media (max-width: 760px) and (max-height: 739px) {
+  .paso .paso-titulo .paso-cuenta { margin: 4px 0 0; }
+}
+@media (min-width: 761px) {
+  .paso:not(.papeleta) .paso-titulo p { display: inline-block; margin-right: 14px; }
+  .paso-titulo .paso-cuenta { margin-top: 0; }
+  .con-fotos .paso-titulo { display: block; min-height: 0; }
 }

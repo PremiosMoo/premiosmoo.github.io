@@ -572,8 +572,8 @@ main > .seccion {
 }
 .nominado:hover { background: #2a2518; }
 
-.grid-nominados:has(.selected) .nominado:not(.selected) { opacity: .5; }
-.grid-nominados:has(.selected) .nominado:not(.selected):hover { opacity: 1; }
+.grid-nominados.completa .nominado:not(.selected) { opacity: .5; }
+.grid-nominados.completa .nominado:not(.selected):hover { opacity: 1; }
 
 .nominado.selected {
   background: var(--oro);
