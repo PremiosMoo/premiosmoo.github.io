@@ -174,8 +174,8 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
   .fotos:has(.nominado:nth-child(6)) .nominado > span { padding-inline: 4px; font-size: clamp(1.05rem, 1.35vw, 1.6rem); overflow-wrap: normal; }
 }
 /* Con siete frases o más, tres por fila */
-.grid-nominados.frases:has(.nominado:nth-child(7)) { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(8px, 1.4vw, 20px); }
-.frases:has(.nominado:nth-child(7)) .nominado > span { padding-inline: 6px; font-size: clamp(1.15rem, min(2vw, 4.2svh), 2rem); }
+.grid-nominados.frases:not(.largas):has(.nominado:nth-child(7)) { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(8px, 1.4vw, 20px); }
+.frases:not(.largas):has(.nominado:nth-child(7)) .nominado > span { padding-inline: 6px; font-size: clamp(1.15rem, min(2vw, 4.2svh), 2rem); }
 /* Con nueve fotos o más: cinco por fila en el ordenador, dos en el móvil */
 .grid-nominados.fotos.muchas .nominado { flex: var(--forma) 1 0; min-width: 34%; max-width: none; }
 @media (min-width: 761px) {
@@ -214,4 +214,12 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
   .paso:not(.papeleta) .paso-titulo p { display: inline-block; margin-right: 14px; }
   .paso-titulo .paso-cuenta { margin-top: 0; }
   .con-fotos .paso-titulo { display: block; min-height: 0; }
+}
+/* Muchas frases largas: dibujo pequeño arriba y cuatro por fila (dos en el móvil) */
+.grid-nominados.frases.largas { clear: both; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(10px, 1.3vw, 20px); padding: clamp(14px, 2svh, 24px) 0 18px; }
+.frases.largas .nominado { min-height: clamp(62px, 10svh, 96px); }
+.frases.largas .nominado > span { padding: 8px 10px; font-size: clamp(1.05rem, min(1.5vw, 3.2svh), 1.5rem); line-height: 1.2; text-wrap: balance; }
+@media (max-width: 760px) {
+  .grid-nominados.frases.largas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+  .frases:not(.largas):has(.nominado:nth-child(7)) .nominado > span { padding-inline: 2px; font-size: 1.08rem; }
 }

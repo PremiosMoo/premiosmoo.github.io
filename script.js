@@ -645,7 +645,8 @@ const categoryImages = {
   "MVP Pisa-Florencia": "fotos/categorias/mvp-pisaflorencia.svg",
   "Personaje de Erasmus": "fotos/categorias/personaje.svg",
   "Mamá o papá del grupo": "fotos/categorias/mama.svg",
-  "Palabra o frase": "fotos/categorias/palabra.svg",
+  "Palabra": "fotos/categorias/palabra2.svg",
+  "Frase": "fotos/categorias/palabra.svg",
   "Vídeo": "fotos/categorias/video.svg",
   "Foto": "fotos/categorias/foto.svg",
   "Gracioso": "fotos/categorias/gracioso.svg",
@@ -709,16 +710,33 @@ const CATEGORIAS_VOTACION = {
   "Cuñao": PERSONAS,
 
   // Solo texto: salen como bocadillos
-  "Palabra o frase": [
-    { nombre: "Esto es legal" },
-    { nombre: "No dais tono" },
+  "Palabra": [
     { nombre: "Bacon queso" },
     { nombre: "Fritos" },
     { nombre: "Hijaputez" },
+    { nombre: "El goat" },
+    { nombre: "Aurilla" },
+    { nombre: "Krusty Bomb" },
+    { nombre: "María del MAAAR" },
+    { nombre: "Nubes con macarrones" }
+  ],
+  "Frase": [
+    { nombre: "Esto es legal" },
+    { nombre: "No dais tono" },
+    { nombre: "Policía de la diversión" },
+    { nombre: "Puto Melchor y Puto Nil Ojeda" },
+    { nombre: "Parezco un feriante" },
+    { nombre: "Este tío se cree que va en un autobús de boda" },
     { nombre: "Mejor físico" },
-    { nombre: "Ma g" },
-    { nombre: "Moo" },
-    { nombre: "Justho" }
+    { nombre: "Airfryer de 1 nugget" },
+    { nombre: "Volvemos de la fiesta en el arca de Noé" },
+    { nombre: "Esto ya roza el bullying" },
+    { nombre: "Qué pringados sois" },
+    { nombre: "Se acabó el cashondeo" },
+    { nombre: "Hoy la liamos petarda" },
+    { nombre: "Hoy se cena en vaso" },
+    { nombre: "Hay que aprovechar que ahora no nos ven nuestros padres" },
+    { nombre: "No miréis tanto, que la belleza no se pega" }
   ],
 
   // Con foto: salen en grande. "forma" es ancho / alto de la foto
@@ -842,6 +860,7 @@ function pintarVotacion(cerrados = {}) {
     grid.style.setProperty("--suma", suma);
     grid.classList.toggle("muchas", nominados.length > 8 || suma > 9);
     grid.classList.toggle("frases", nominados.every(n => !n.foto && !n.video));
+    grid.classList.toggle("largas", nominados.length > 10 && nominados.every(n => !n.foto && !n.video));
     grid.classList.toggle("cerrada", Boolean(votoCerrado));
 
     nominados.forEach((nom) => {

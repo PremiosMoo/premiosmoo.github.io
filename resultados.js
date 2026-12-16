@@ -156,7 +156,7 @@ export function pintarResultados(todos, contenedor) {
 // Votos inventados para ver como queda el panel antes de tener base de datos
 export function votosDeEjemplo() {
   const personas = Object.keys(loginMap);
-  const deCosas = ["Personaje de Erasmus", "Palabra o frase", "Vídeo", "Foto", "Fail del año",
+  const deCosas = ["Personaje de Erasmus", "Palabra", "Frase", "Vídeo", "Foto", "Fail del año",
     "Mejor momento del año", "Peor momento del año", "Mensaje", "Dúo o trío", "Mote"];
   return Object.keys(categoryImages).flatMap(categoria => {
     const opciones = deCosas.includes(categoria)

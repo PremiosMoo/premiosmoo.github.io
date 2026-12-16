@@ -13,7 +13,8 @@ const ESTILO = {
   "MVP Pisa-Florencia": ["¿Quién brilló en Pisa y Florencia?", "#f7f1e1"],
   "Personaje de Erasmus": ["¿A quién de fuera no vamos a olvidar?", "#e2b13c"],
   "Mamá o papá del grupo": ["¿Quién cuida de todos?", "#f7f1e1"],
-  "Palabra o frase": ["¿Qué hemos repetido hasta gastarlo?", "#211c10"],
+  "Palabra": ["¿Cuál no se nos cae de la boca?", "#ffdf8c"],
+  "Frase": ["¿Qué hemos repetido hasta gastarlo?", "#211c10"],
   "Vídeo": ["¿Cuál has visto mil veces?", "#e2b13c"],
   "Foto": ["¿Cuál habría que enmarcar?", "#f7f1e1"],
   "Gracioso": ["¿Con quién te ríes más?", "#211c10"],
@@ -65,7 +66,7 @@ export function crearPaso(categoria, imagen, opciones, votoCerrado) {
   paso.dataset.paso = categoria;
   paso.style.setProperty("--fondo", fondo);
   paso.classList.toggle("oscuro", OSCUROS.includes(fondo));
-  paso.classList.toggle("con-fotos", opciones.classList.contains("fotos"));
+  paso.classList.toggle("con-fotos", opciones.matches(".fotos, .largas"));
   return paso;
 }
 
