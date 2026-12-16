@@ -713,7 +713,10 @@ const CATEGORIAS_VOTACION = {
     { nombre: "Bacon queso" },
     { nombre: "Fritos" },
     { nombre: "Hijaputez" },
-    { nombre: "Mejor físico" }
+    { nombre: "Mejor físico" },
+    { nombre: "Ma g" },
+    { nombre: "Moo" },
+    { nombre: "Justho" }
   ],
 
   // Con foto: salen en grande. "forma" es ancho / alto de la foto
