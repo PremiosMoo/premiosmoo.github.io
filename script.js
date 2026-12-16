@@ -794,7 +794,7 @@ const CATEGORIAS_VOTACION = {
     { nombre: "Coyote", foto: "fotos/opciones/mote-2.jpg", forma: 0.918 },
     { nombre: "Panchita", foto: "fotos/opciones/mote-panchita.jpg", forma: 0.635 },
     { nombre: "Niño cebolla", foto: "fotos/opciones/mote-4.jpg", forma: 0.909 },
-    { nombre: "Chavelita", foto: "fotos/opciones/mote-5.jpg", forma: 0.744 },
+    { nombre: "Chavelita", foto: "fotos/opciones/mote-chavelita.jpg", forma: 0.697 },
     { nombre: "Un poco de Pepe", foto: "fotos/opciones/mote-6.jpg", forma: 0.772 },
     { nombre: "Boniato boy", foto: "fotos/opciones/mote-7.jpg", forma: 0.640 },
     { nombre: "Peludo", foto: "fotos/opciones/mote-8.jpg", forma: 0.901 },
