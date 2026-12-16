@@ -339,7 +339,9 @@ nav.top .nav-votar:hover { background: var(--oro-claro); color: var(--negro); }
   margin-right: 14px;
   background: var(--carbon);
 }
-.hero-polaroid img { width: auto; height: 100%; max-width: none; }
+.hero-polaroid img,
+.hero-polaroid video { width: auto; height: 100%; max-width: none; }
+.hero-polaroid video { object-fit: cover; pointer-events: none; }
 
 /* script.js usa estos dos nombres para mover las tiras */
 @keyframes scrollCascadaUp   { to   { transform: translateX(-50%); } }

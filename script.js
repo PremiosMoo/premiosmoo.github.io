@@ -392,6 +392,59 @@ window.closeVideoLightboxHard = function () {
     .filter(n => !QUITADAS.includes(n))
     .map(n => `fotos/tiras/${n}.jpg`);
 
+  // Videos sin sonido: videos/1.mp4 ... con su portada videos/1.jpg. Cada numero es ancho / alto.
+  // Para quitar uno, borra su linea.
+  const VIDEOS = [
+    [1, 0.5625],
+    [2, 1.7792],
+    [3, 1.7792],
+    [4, 0.5583],
+    [5, 1.7792],
+    [6, 0.5625],
+    [7, 0.5625],
+    [8, 1.7792],
+    [9, 0.5625],
+    [10, 1.7625],
+    [11, 1.7792],
+    [12, 1.7792],
+    [13, 0.5625],
+    [14, 0.5625],
+    [15, 0.5625],
+    [16, 0.5625],
+    [17, 0.5625],
+    [18, 0.5625]
+  ];
+
+  // Solo se cargan y se reproducen los videos que estan a la vista
+  const vigilante = new IntersectionObserver(entradas => entradas.forEach(({ target: video, isIntersecting }) => {
+    if (!isIntersecting) { video.pause(); return; }
+    if (!video.getAttribute("src")) video.src = video.dataset.src;
+    video.play().catch(() => {});   // si el movil no deja, se queda la portada
+  }), { rootMargin: "0px 150px" });
+
+  function crearVideo([numero, proporcion]) {
+    const video = document.createElement("video");
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.preload = "none";
+    video.poster = `videos/${numero}.jpg`;
+    video.dataset.src = `videos/${numero}.mp4`;
+    video.style.aspectRatio = proporcion;
+    vigilante.observe(video);
+    return video;
+  }
+
+  // Reparte los videos entre las fotos, a la misma distancia unos de otros
+  function intercalar(fotos, videos) {
+    const tira = fotos.slice();
+    const hueco = (fotos.length + videos.length) / (videos.length || 1);
+    videos.forEach((v, i) => tira.splice(Math.floor(i * hueco) + 1, 0, v));
+    return tira;
+  }
+
   function mezclar(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -411,9 +464,13 @@ window.closeVideoLightboxHard = function () {
     [...total, ...total].forEach(src => {
       const div = document.createElement("div");
       div.className = "hero-polaroid";
-      const img = new Image();
-      img.src = src;
-      div.appendChild(img);
+      if (Array.isArray(src)) {
+        div.appendChild(crearVideo(src));
+      } else {
+        const img = new Image();
+        img.src = src;
+        div.appendChild(img);
+      }
       cont.appendChild(div);
     });
 
@@ -422,10 +479,13 @@ window.closeVideoLightboxHard = function () {
 
   function initLaterales() {
     // se barajan todas juntas y cada tira coge las suyas, sin repetir entre ellas
+    vigilante.disconnect();
     const mezcladas = mezclar(TODAS);
-    const lado = Math.min(FOTOS_POR_LADO, Math.floor(mezcladas.length / 2));
-    crearHeroMarquee(".hero-marquee.izquierda", mezcladas.slice(0, lado), "up");
-    crearHeroMarquee(".hero-marquee.derecha", mezcladas.slice(lado, lado * 2), "down");
+    const videos = mezclar(VIDEOS);
+    const mitad = Math.ceil(videos.length / 2);
+    const lado = Math.min(FOTOS_POR_LADO - mitad, Math.floor(mezcladas.length / 2));
+    crearHeroMarquee(".hero-marquee.izquierda", intercalar(mezcladas.slice(0, lado), videos.slice(0, mitad)), "up");
+    crearHeroMarquee(".hero-marquee.derecha", intercalar(mezcladas.slice(lado, lado * 2), videos.slice(mitad)), "down");
   }
 
   // Cambiar aleatorio al cambiar de pestaña
