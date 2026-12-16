@@ -734,7 +734,7 @@ const CATEGORIAS_VOTACION = {
   "Mote": [
     { nombre: "Bichota", foto: "fotos/opciones/mote-1.jpg", forma: 0.917 },
     { nombre: "Coyote", foto: "fotos/opciones/mote-2.jpg", forma: 0.918 },
-    { nombre: "Hitlermara", foto: "fotos/opciones/mote-3.jpg", forma: 0.958 },
+    { nombre: "Panchita", foto: "fotos/opciones/mote-panchita.jpg", forma: 0.635 },
     { nombre: "Niño cebolla", foto: "fotos/opciones/mote-4.jpg", forma: 0.909 },
     { nombre: "Chavelita", foto: "fotos/opciones/mote-5.jpg", forma: 0.744 },
     { nombre: "Un poco de Pepe", foto: "fotos/opciones/mote-6.jpg", forma: 0.772 },
