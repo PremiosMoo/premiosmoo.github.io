@@ -188,4 +188,6 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
   .grid-nominados.fotos:has(.btn-play) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-nominados.fotos:has(.btn-play) .nominado { max-width: none; }
   .fotos:has(.btn-play) .nominado img { aspect-ratio: 1; }
+  /* si son impares, la última va centrada */
+  .fotos:has(.btn-play) .nominado:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 4px); }
 }

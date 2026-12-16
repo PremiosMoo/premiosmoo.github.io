@@ -751,7 +751,8 @@ const CATEGORIAS_VOTACION = {
     { nombre: "El corro de Papá Noel", video: "videos/votar/3.mp4", poster: "videos/votar/3.jpg", forma: 1.761 },
     { nombre: "La caída esquiando", video: "videos/votar/4.mp4", poster: "videos/votar/4.jpg", forma: 0.562 },
     { nombre: "El somier roto", video: "videos/votar/5.mp4", poster: "videos/votar/5.jpg", forma: 0.562 },
-    { nombre: "Los piojos y Sherlock Holmes", video: "videos/votar/6.mp4", poster: "videos/votar/6.jpg", forma: 0.558 }
+    { nombre: "Los piojos y Sherlock Holmes", video: "videos/votar/6.mp4", poster: "videos/votar/6.jpg", forma: 0.558 },
+    { nombre: "A las 3 cierran la barra a las 3", video: "videos/votar/7.mp4", poster: "videos/votar/7.jpg", forma: 0.562 }
   ]
 
   // PENDIENTES: Personaje de Erasmus, Foto, Fail del año,
