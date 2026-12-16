@@ -180,3 +180,7 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
   .grid-nominados.fotos.muchas .nominado { min-width: 16.9%; }
   .grid-nominados.fotos.muchas .nominado > span { font-size: clamp(1.1rem, 1.5vw, 1.6rem); }
 }
+/* Vídeos: "Ver" lo abre en grande; tocar el resto de la tarjeta vota */
+.btn-play { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px; padding: 0 6px; border: 0; background: var(--marfil); color: var(--negro); font-weight: 800; }
+.btn-play:hover { background: var(--oro-claro); }
+.btn-play:focus-visible { outline: 3px solid var(--rojo-moo); outline-offset: -3px; }

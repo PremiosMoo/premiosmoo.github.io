@@ -742,9 +742,19 @@ const CATEGORIAS_VOTACION = {
     { nombre: "Peludo", foto: "fotos/opciones/mote-8.jpg", forma: 0.901 },
     { nombre: "Carlota Cacota", foto: "fotos/opciones/mote-9.jpg", forma: 0.910 },
     { nombre: "César boy", foto: "fotos/opciones/mote-10.jpg", forma: 0.921 }
+  ],
+
+  // "poster" es la portada; el boton de play lo abre en grande y con sonido
+  "Vídeo": [
+    { nombre: "Vídeo 1", video: "videos/votar/1.mp4", poster: "videos/votar/1.jpg", forma: 1.778 },
+    { nombre: "Vídeo 2", video: "videos/votar/2.mp4", poster: "videos/votar/2.jpg", forma: 0.562 },
+    { nombre: "Vídeo 3", video: "videos/votar/3.mp4", poster: "videos/votar/3.jpg", forma: 1.761 },
+    { nombre: "Vídeo 4", video: "videos/votar/4.mp4", poster: "videos/votar/4.jpg", forma: 0.562 },
+    { nombre: "Vídeo 5", video: "videos/votar/5.mp4", poster: "videos/votar/5.jpg", forma: 0.562 },
+    { nombre: "Vídeo 6", video: "videos/votar/6.mp4", poster: "videos/votar/6.jpg", forma: 0.558 }
   ]
 
-  // PENDIENTES: Personaje de Erasmus, Vídeo, Foto, Fail del año,
+  // PENDIENTES: Personaje de Erasmus, Foto, Fail del año,
   // Mejor y Peor momento del año (y Mensaje, por confirmar).
 };
 
@@ -824,15 +834,7 @@ function pintarVotacion(cerrados = {}) {
       let mediaHTML = "";
 
       if (nom.video) {
-        mediaHTML = `
-          <video
-            src="${nom.video}"
-            poster="${nom.poster || ""}"
-            muted
-            playsinline
-            preload="metadata"
-          ></video>
-        `;
+        mediaHTML = `<picture><img src="${nom.poster}" alt=""></picture>`;
       } else if (nom.cara || nom.foto) {
         mediaHTML = `<picture><img src="${nom.cara || nom.foto}" alt=""></picture>`;
       }
@@ -850,31 +852,19 @@ function pintarVotacion(cerrados = {}) {
         card.tabIndex = 0;
       }
 
-      // Botón lupa para vídeos
+      // Botón de play: abre el vídeo en grande, no cuenta como voto
       if (nom.video) {
-        const btn = document.createElement("div");
-        btn.className = "btn-expand";
-        btn.setAttribute("role","button");
-        btn.title = "Ver en grande";
-
-        btn.innerHTML = `
-          <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242 1.656a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/>
-          </svg>
-        `;
-
-        btn.addEventListener("click", (e) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-play";
+        btn.setAttribute("aria-label", `Ver el vídeo: ${nom.nombre}`);
+        btn.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Ver`;
+        btn.addEventListener("click", e => {
           e.stopPropagation();
-
-          openVideoLightbox({
-            src: nom.video,
-            poster: nom.poster,
-            startAt: 0,
-            autoPlay: true
-          });
+          openVideoLightbox({ src: nom.video, poster: nom.poster, autoPlay: true, title: nom.nombre });
         });
-
-        card.appendChild(btn);
+        btn.addEventListener("keydown", e => e.stopPropagation());
+        card.querySelector("picture").after(btn);
       }
       // Lupa para ver la foto a pantalla completa
       if (!nom.video && !nom.cara && nom.foto) {
