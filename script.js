@@ -720,6 +720,17 @@ const CATEGORIAS_VOTACION = {
   ],
 
   // Con foto: salen en grande. "forma" es ancho / alto de la foto
+  "Fail del año": [
+    { nombre: "Complejo árabe en Pisa", foto: "fotos/opciones/fail-1.jpg", forma: 1.334 },
+    { nombre: "La patada voladora", foto: "fotos/opciones/fail-2.jpg", forma: 1.503 },
+    { nombre: "Liada en Zadar", foto: "fotos/opciones/fail-3.jpg", forma: 0.902 },
+    { nombre: "El coche atascado", foto: "fotos/opciones/fail-4.jpg", forma: 1.328 },
+    { nombre: "Aimara se tira como una drogata", foto: "fotos/opciones/fail-5.jpg", forma: 1.332 },
+    { nombre: "Ruth y Lucas se estampan", foto: "fotos/opciones/fail-6.jpg", forma: 1.340 },
+    { nombre: "Las fontaneras", foto: "fotos/opciones/fail-7.jpg", forma: 1.334 },
+    { nombre: "Lucas y Manu y la obsesión de las multas", foto: "fotos/opciones/fail-8.jpg", forma: 1.498 }
+  ],
+
   "Dúo o trío": [
     { nombre: "Bichotas", foto: "fotos/opciones/duo-1.jpg", forma: 1.359 },
     { nombre: "Abejas reinas", foto: "fotos/opciones/duo-2.jpg", forma: 0.784 },
@@ -755,7 +766,7 @@ const CATEGORIAS_VOTACION = {
     { nombre: "A las 3 cierran la barra a las 3", video: "videos/votar/7.mp4", poster: "videos/votar/7.jpg", forma: 0.562 }
   ]
 
-  // PENDIENTES: Personaje de Erasmus, Foto, Fail del año,
+  // PENDIENTES: Personaje de Erasmus, Foto,
   // Mejor y Peor momento del año (y Mensaje, por confirmar).
 };
 
@@ -819,8 +830,9 @@ function pintarVotacion(cerrados = {}) {
     grid.className = "grid-nominados";
     grid.classList.toggle("personas", nominados === PERSONAS);
     grid.classList.toggle("fotos", nominados !== PERSONAS && nominados.some(n => n.foto || n.video));
-    grid.style.setProperty("--suma", nominados.reduce((t, n) => t + (n.forma || 1), 0));
-    grid.classList.toggle("muchas", nominados.length > 8);
+    const suma = nominados.reduce((t, n) => t + (n.forma || 1), 0);
+    grid.style.setProperty("--suma", suma);
+    grid.classList.toggle("muchas", nominados.length > 8 || suma > 9);
     grid.classList.toggle("frases", nominados.every(n => !n.foto && !n.video));
     grid.classList.toggle("cerrada", Boolean(votoCerrado));
 
