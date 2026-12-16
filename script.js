@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js?v=20261217a";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=20261217a";
+} from "./resultados.js?v=20261217b";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=20261217b";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
@@ -1466,7 +1466,7 @@ const descripciones = {
   "Lucas": "Dos copas y ya va borrachísimo; tres, y ya es tu mejor amigo, tu primo y tu abogado. Siempre se pasa de confianza, y si no, que se lo pregunten a Ruth y al patinete. Frenos no tiene, ni él ni el patinete. Las multas le tienen miedo, los bordillos le tienen respeto y las aceras de media Europa ya lo conocen por su nombre.",
   "Carlota": "Carlota Cacota. Se ríe antes del chiste, durante el chiste y media hora después, cuando ya nadie se acuerda del chiste. Es la más bromista del grupo, y si tu cama está rara, tu ropa no aparece o hay algo congelado en la ventana, ha sido ella. La delata la carcajada: JAJAJAJAJAJA. Qué gilipollas es, y qué aburridos seríamos sin ella.",
   "Isidro": "El puto niño boniato. Como buen tubérculo, crece a oscuras, encerrado en su cuarto y sin ver la luz del sol. ¿Qué hace ahí dentro tantas horas? Preferimos no preguntar, pero tiene el brazo derecho el doble de fuerte que el izquierdo. P. D.: le faltan unos calzoncillos. Si los ves, no los toques y avisa.",
-  "Pepe": "Está hasta la polla de todos, y se le nota. No sale de su casa el cabrón: lo hemos invitado a doscientos planes y ha ido a tres, uno de ellos por error. Eso sí, para grabarse un TikTok con Jimmy siempre tiene tiempo, luz y coreografía. Si quieres verlo, no lo llames: síguelo y dale a me gusta."
+  "Pepe": "La estrella de TikTok del grupo. Se graba con Jimmy y lo borda: tiene la luz, la coreografía y esos rizos que ya querríamos los demás. Dice que está harto de todos nosotros, pero se le escapa la risa cada vez que lo dice. Como la pimienta, con un poco de Pepe cualquier plan sabe mejor."
 };
 
 
