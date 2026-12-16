@@ -1,0 +1,1324 @@
+/* ============================================
+   PREMIOS MOO — login, votos y resultados
+============================================ */
+import { el, prepararResultados, pintarResultados, votosDeEjemplo } from "./resultados.js";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js";
+
+// Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
+// Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
+const URL_HOJA = "https://script.google.com/macros/s/AKfycbzm0ofHLVTdkwL5vXXm-OuFfy3U5VMuwq-QNidOfcfRfTMvNoEGkknv3ETnrSUM4HQq/exec";
+
+async function pedirALaHoja(accion, datos = {}) {
+  const respuesta = await fetch(URL_HOJA, {
+    method: "POST",
+    body: JSON.stringify({
+      accion,
+      usuario: localStorage.getItem("usuarioLogueado"),
+      clave: localStorage.getItem("claveMoo"),
+      ...datos
+    })
+  });
+  const json = await respuesta.json();
+  if (json.error) throw new Error(json.error);
+  return json.votos;
+}
+
+/* ============================
+   COLLAGE LOGIN
+============================ */
+(function () {
+  const IMAGES = [
+    "fotos/grupo/1.jpg", "fotos/grupo/2.jpg", "fotos/grupo/7.jpg", "fotos/grupo/9.jpg", "fotos/grupo/10.jpg", "fotos/grupo/14.jpg", "fotos/grupo/15.jpg", "fotos/grupo/19.jpg", "fotos/grupo/24.jpg", "fotos/grupo/27.jpg", "fotos/grupo/28.jpg", "fotos/grupo/30.jpg", "fotos/grupo/34.jpg", "fotos/grupo/35.jpg", "fotos/grupo/39.jpg", "fotos/grupo/42.jpg", "fotos/grupo/43.jpg", "fotos/grupo/44.jpg", "fotos/grupo/47.jpg", "fotos/grupo/48.jpg", "fotos/grupo/49.jpg", "fotos/grupo/52.jpg", "fotos/grupo/56.jpg", "fotos/grupo/63.jpg", "fotos/grupo/67.jpg", "fotos/grupo/72.jpg", "fotos/grupo/92.jpg", "fotos/grupo/99.jpg", "fotos/grupo/104.jpg", "fotos/grupo/107.jpg", "fotos/grupo/109.jpg", "fotos/grupo/111.jpg", "fotos/grupo/116.jpg", "fotos/grupo/124.jpg", "fotos/grupo/125.jpg", "fotos/grupo/129.jpg", "fotos/grupo/135.jpg", "fotos/grupo/138.jpg", "fotos/grupo/140.jpg", "fotos/grupo/142.jpg", "fotos/grupo/143.jpg", "fotos/grupo/145.jpg", "fotos/grupo/152.jpg", "fotos/grupo/155.jpg", "fotos/grupo/157.jpg", "fotos/grupo/162.jpg", "fotos/grupo/168.jpg", "fotos/grupo/173.jpg", "fotos/grupo/177.jpg", "fotos/grupo/187.jpg", "fotos/grupo/199.jpg", "fotos/grupo/201.jpg", "fotos/grupo/203.jpg", "fotos/grupo/219.jpg"
+  ];   // fotos del mural del login: "fotos/login/1.jpg", ...
+
+  const cont = document.getElementById('loginCollage');
+  if (!cont) return;
+
+  // Barajar las fotos
+  for (let i = IMAGES.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [IMAGES[i], IMAGES[j]] = [IMAGES[j], IMAGES[i]];
+  }
+
+  // Crear figuras
+  IMAGES.slice(0, 12).forEach(src => {
+    const fig = document.createElement('figure');
+    fig.className = 'tile';
+    const rot = (Math.random() * 6 - 3).toFixed(1);
+    fig.style.setProperty('--r', rot + 'deg');
+
+    const crop = document.createElement('div');
+    crop.className = 'crop';
+
+    const img = new Image();
+    img.src = src;
+    img.alt = '';
+
+    crop.appendChild(img);
+    fig.appendChild(crop);
+    cont.appendChild(fig);
+  });
+})();
+
+/* ============================
+   LOGIN + USUARIOS PERMITIDOS
+============================ */
+// Participantes. Las contraseñas NO van aquí: las comprueba la hoja de Google (Extensiones > Apps Script).
+const loginMap = {
+  "Pol": { avatar: "fotos/participantes/caras/pol.jpg" },
+  "Asier": { avatar: "fotos/participantes/caras/asier.jpg" },
+  "Manu": { avatar: "fotos/participantes/caras/manu.jpg" },
+  "Isa": { avatar: "fotos/participantes/caras/isa.jpg" },
+  "Aimara": { avatar: "fotos/participantes/caras/aimara.jpg" },
+  "Burdallo": { avatar: "fotos/participantes/caras/burdallo.jpg" },
+  "Lucas": { avatar: "fotos/participantes/caras/lucas.jpg" },
+  "Carlota": { avatar: "fotos/participantes/caras/carlota.jpg" },
+  "Isidro": { avatar: "fotos/participantes/caras/isidro.jpg" },
+  "Pepe": { avatar: "fotos/participantes/caras/pepe.jpg" }
+};
+
+/* ============================
+   PINTAR PERFIL EN CABECERA
+============================ */
+function mostrarPerfil(nombre) {
+  const info = loginMap[nombre] || {};
+  document.getElementById("nombreUsuario").textContent = nombre;
+  document.getElementById("avatarUsuario").src = info.avatar || "fotos/default-user.png";
+  document.getElementById("perfilUsuario").style.display = "flex";
+}
+
+/* ============================
+   LOGIN: primero eliges tu cara, luego pones tu clave
+============================ */
+function elegirCara(nombre) {
+  const info = loginMap[nombre];
+  document.getElementById("loginUser").value = info ? nombre : "";
+  document.getElementById("loginPass").value = "";
+  document.getElementById("loginError").style.display = "none";
+  document.getElementById("loginElegir").hidden = Boolean(info);
+  document.getElementById("loginClave").hidden = !info;
+  if (!info) return;
+  document.getElementById("elegidoFoto").src = info.avatar;
+  document.getElementById("elegidoNombre").textContent = nombre;
+  document.getElementById("loginPass").focus();
+}
+
+Object.entries(loginMap).forEach(([nombre, info]) => {
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.className = "cara";
+  const foto = new Image();
+  foto.src = info.avatar;
+  foto.alt = "";
+  const texto = document.createElement("span");
+  texto.textContent = nombre;
+  boton.append(foto, texto);
+  boton.addEventListener("click", () => elegirCara(nombre));
+  document.getElementById("loginCaras").append(boton);
+});
+
+document.getElementById("loginCambiar").addEventListener("click", () => {
+  const antes = Object.keys(loginMap).indexOf(document.getElementById("loginUser").value);
+  elegirCara(null);
+  document.querySelectorAll(".cara")[antes]?.focus();
+});
+
+document.getElementById("loginVer").addEventListener("click", (e) => {
+  const campo = document.getElementById("loginPass");
+  const ver = campo.type === "password";
+  campo.type = ver ? "text" : "password";
+  e.currentTarget.textContent = ver ? "Ocultar" : "Ver";
+});
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const nombre = document.getElementById("loginUser").value;
+  const campo = document.getElementById("loginPass");
+  const error = document.getElementById("loginError");
+  const boton = document.getElementById("btnLogin");
+  const clave = campo.value.trim().toLowerCase();
+  if (!loginMap[nombre] || boton.disabled) return;
+
+  error.style.display = "none";
+  boton.disabled = true;
+  boton.textContent = "Entrando…";
+  let fallo = "";
+  try {
+    await pedirALaHoja("misVotos", { usuario: nombre, clave });
+  } catch (err) {
+    fallo = err.message === "CLAVE"
+      ? "Esa no es tu contraseña. Prueba otra vez."
+      : "No se ha podido conectar. Mira tu internet y prueba otra vez.";
+  }
+  boton.disabled = false;
+  boton.textContent = "Entrar a la gala";
+
+  if (fallo) {
+    error.textContent = fallo;
+    error.style.display = "block";
+    campo.select();
+    return;
+  }
+
+  localStorage.setItem("usuarioLogueado", nombre);
+  localStorage.setItem("claveMoo", clave);
+  mostrarPerfil(nombre);
+  controlarAccesoResultados();
+  document.getElementById("login").style.display = "none";
+  document.getElementById("appContent").style.display = "block";
+  mostrarSeccion("inicio");
+  window.actualizarEstadoBotonVotacion?.()?.catch?.(console.error);
+});
+
+/* ============================
+   CONTROL DE ACCESO 
+============================ */
+// Administradores: los únicos que ven los resultados
+const ADMINS = ["Asier", "Aimara"];
+
+function esAdmin() {
+  return ADMINS.includes(localStorage.getItem("usuarioLogueado"));
+}
+
+function controlarAccesoResultados() {
+  document.getElementById("btnResultados").hidden = !esAdmin();
+}
+
+/* ============================
+   UTILIDADES LOGOUT
+============================ */
+function closeAllModalsAndMedia() {
+  const modals = [
+    document.getElementById("modalParticipante"),
+    document.getElementById("modalCategoria"),
+    document.getElementById("videoLightbox")
+  ];
+  modals.forEach(m => { if (m) m.style.display = "none"; });
+
+  const v = document.getElementById("lightboxVideo");
+  if (v) {
+    try { v.pause(); } catch {}
+    v.removeAttribute("src");
+    v.removeAttribute("poster");
+    v.load?.();
+  }
+
+  document.body.style.overflow = "";
+}
+
+function stopAllInlineVideos(scope = document) {
+  scope.querySelectorAll("video").forEach(vid => {
+    try { vid.pause(); } catch {}
+    const src = vid.getAttribute("src");
+    if (src) {
+      vid.removeAttribute("src");
+      vid.load?.();
+    }
+  });
+}
+
+function hideAllSectionsExceptLogin() {
+  document.querySelectorAll(".seccion").forEach(s => s.style.display = "none");
+
+  const login = document.getElementById("login");
+  login.style.display = "block";
+
+  elegirCara(null);
+}
+
+function resetUrlAndScroll() {
+  if (history.pushState) {
+    const clean = location.pathname;
+    history.pushState(null, "", clean);
+  }
+  window.scrollTo({ top: 0, behavior: "auto" });
+  document.activeElement?.blur?.();
+}
+
+/* ============================
+   LOGOUT
+============================ */
+function logout() {
+  localStorage.removeItem("usuarioLogueado");
+  localStorage.removeItem("claveMoo");
+  _votacionPintada = "";
+  pintarVotacion();
+
+  document.getElementById("perfilUsuario").style.display = "none";
+
+  closeAllModalsAndMedia();
+  stopAllInlineVideos();
+
+  document.getElementById("appContent").style.display = "none";
+
+  hideAllSectionsExceptLogin();
+
+  resetUrlAndScroll();
+}
+
+document.getElementById("perfilUsuario")?.addEventListener("click", () => {
+  if (confirm("¿Cerrar sesión?")) logout();
+});
+
+/* ============================
+   NAVEGACIÓN ENTRE SECCIONES
+============================ */
+function mostrarSeccion(seccion) {
+  const necesitaLogin = !["login","inicio","participantes","categorias"].includes(seccion);
+  const user = localStorage.getItem("usuarioLogueado");
+
+  if (necesitaLogin && !user) seccion = "login";
+
+  // mostrar/ocultar cascada imágenes laterales
+  const leftHero  = document.querySelector(".hero-marquee.izquierda");
+  const rightHero = document.querySelector(".hero-marquee.derecha");
+
+  if (leftHero && rightHero) {
+    if (seccion === "inicio") {
+      leftHero.style.display = "block";
+      rightHero.style.display = "block";
+    } else {
+      leftHero.style.display = "none";
+      rightHero.style.display = "none";
+    }
+  }
+
+  document.querySelectorAll(".seccion").forEach(s => s.style.display = "none");
+  document.getElementById(seccion).style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  if (seccion === "login") {
+    elegirCara(null);
+  }
+
+  if (seccion === "resultados") cargarResultados?.();
+}
+
+/* ============================
+   SESIÓN RECORDADA
+============================ */
+window.addEventListener("DOMContentLoaded", async () => {
+  const user = localStorage.getItem("usuarioLogueado");
+
+  if (user && loginMap[user] && (!URL_HOJA || localStorage.getItem("claveMoo"))) {
+    mostrarPerfil(user);
+    controlarAccesoResultados();
+
+    document.getElementById("login").style.display = "none";
+    document.getElementById("appContent").style.display = "block";
+
+    mostrarSeccion("inicio");
+
+    if (window.actualizarEstadoBotonVotacion) {
+      await window.actualizarEstadoBotonVotacion();
+    }
+  } else {
+    document.getElementById("login").style.display = "block";
+    document.getElementById("appContent").style.display = "none";
+  }
+});
+
+
+/* ============================
+   VIDEO LIGHTBOX — CIERRE HARD
+============================ */
+window.closeVideoLightboxHard = function () {
+  const modal = document.getElementById("videoLightbox");
+  const video = document.getElementById("lightboxVideo");
+  if (!modal || !video) return;
+
+  try { video.pause(); } catch {}
+
+  video.removeAttribute("src");
+  video.removeAttribute("poster");
+  video.load?.();
+
+  modal.hidden = true;
+  document.body.style.overflow = "";
+};
+
+/* ============================
+   VIDEO LIGHTBOX — LISTENERS
+============================ */
+(() => {
+  const modal = document.getElementById("videoLightbox");
+  if (!modal || modal.dataset.bound) return; 
+  modal.dataset.bound = "1";
+
+  const video = document.getElementById("lightboxVideo");
+
+  function closeVideoLightbox() {
+    try { video.pause(); } catch {}
+    video.removeAttribute("src");
+    video.removeAttribute("poster");
+    video.load?.();
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  // Cerrar al hacer clic fuera
+  modal.addEventListener("click", (e) => {
+    if (e.target.id === "videoLightbox") closeVideoLightbox();
+  });
+
+  // Evitar cierre al clicar dentro del modal
+  modal.querySelector(".video-modal__inner")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+  });
+
+  // Botón X
+  modal.querySelector(".video-modal__close")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    closeVideoLightbox();
+  });
+
+  // Tecla ESC
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) closeVideoLightbox();
+  });
+})();
+/* ============================================
+   HERO LATERAL — CASCADA INFINITA DE IMÁGENES
+============================================ */
+(function () {
+  const SEGUNDOS_POR_FOTO = 6;       // velocidad (menos = mas rapido)
+  const FOTOS_POR_LADO = 60;         // fotos por columna
+
+  const TOTAL_FOTOS = 221;           // fotos/tiras/1.jpg ... 221.jpg
+  const QUITADAS = [];               // numeros que no deben salir, ej: [12, 57]
+
+  const TODAS = Array.from({ length: TOTAL_FOTOS }, (_, i) => i + 1)
+    .filter(n => !QUITADAS.includes(n))
+    .map(n => `fotos/tiras/${n}.jpg`);
+
+  function mezclar(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function crearHeroMarquee(selector, imagenes, direccion = "up") {
+    const cont = document.querySelector(selector + " .hero-stage");
+    if (!cont) return;
+
+    cont.innerHTML = "";
+    // duplicado para scroll infinito
+    const total = imagenes;
+    [...total, ...total].forEach(src => {
+      const div = document.createElement("div");
+      div.className = "hero-polaroid";
+      const img = new Image();
+      img.src = src;
+      div.appendChild(img);
+      cont.appendChild(div);
+    });
+
+    cont.style.animation = `${direccion === "up" ? "scrollCascadaUp" : "scrollCascadaDown"} ${total.length * SEGUNDOS_POR_FOTO}s linear infinite`;
+  }
+
+  function initLaterales() {
+    // se barajan todas juntas y cada tira coge las suyas, sin repetir entre ellas
+    const mezcladas = mezclar(TODAS);
+    const lado = Math.min(FOTOS_POR_LADO, Math.floor(mezcladas.length / 2));
+    crearHeroMarquee(".hero-marquee.izquierda", mezcladas.slice(0, lado), "up");
+    crearHeroMarquee(".hero-marquee.derecha", mezcladas.slice(lado, lado * 2), "down");
+  }
+
+  // Cambiar aleatorio al cambiar de pestaña
+  document.querySelectorAll("nav button, nav .btn").forEach(btn => {
+    btn.addEventListener("click", initLaterales);
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initLaterales);
+  } else {
+    initLaterales();
+  }
+})();
+
+
+/* ============================================
+   CAMBIO DE SECCIÓN
+============================================ */
+window.mostrarSeccion = async function (seccion) {
+
+  // Bloqueo por login
+  const necesitaLogin = !["login","inicio","participantes","categorias"]
+    .includes(seccion);
+  const user = localStorage.getItem("usuarioLogueado");
+
+  if (necesitaLogin && !user) seccion = "login";
+  if (seccion === "resultados" && !esAdmin()) seccion = "inicio";
+
+  // Ocultar todas y mostrar la seleccionada
+  document.querySelectorAll(".seccion").forEach(sec => sec.style.display = "none");
+  const destino = document.getElementById(seccion);
+  if (destino) destino.style.display = "block";
+
+  // Scroll top
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  // RESULTADOS
+  if (seccion === "resultados" && typeof cargarResultados === "function") {
+    cargarResultados();
+  }
+
+  // TU VOTACIÓN
+  if (seccion === "tu-votacion" && typeof cargarTuVotacion === "function") {
+    cargarTuVotacion();
+  }
+
+  // Estilos especiales para la pestaña "votacion"
+  if (seccion === "votacion") {
+    document.body.classList.add("tab-votacion");
+  } else {
+    document.body.classList.remove("tab-votacion");
+  }
+
+  // Botón de votar
+  if (seccion === "votacion" && window.actualizarEstadoBotonVotacion) {
+    await window.actualizarEstadoBotonVotacion();
+  }
+};
+/* ============================================
+   TU VOTACIÓN — CARGA DE VOTOS Y NOMINACIONES
+============================================ */
+
+async function cargarTuVotacion() {
+  const user = localStorage.getItem("usuarioLogueado");
+  const sec       = document.getElementById("tu-votacion");
+  const boxSimple = document.getElementById("tuVotacion-simple");
+  const emptyBox  = document.getElementById("tuVotacion-empty");
+  const subtitle  = document.getElementById("tuVotacion-subtitle");
+
+  if (!sec || !boxSimple || !emptyBox) return;
+
+  // Si no hay login → manda a login
+  if (!user) {
+    subtitle.textContent  = "";
+    boxSimple.innerHTML   = "";
+    emptyBox.style.display = "block";
+    emptyBox.textContent   = "Debes iniciar sesión para ver tu votación.";
+    mostrarSeccion("login");
+    return;
+  }
+
+  // Estado inicial
+  boxSimple.innerHTML  = "<p>Cargando…</p>";
+  emptyBox.style.display = "none";
+  subtitle.textContent = `Usuario: ${user}`;
+
+  try {
+    /* ============================================
+       1) VOTACIÓN SIMPLE — ÚLTIMO VOTO POR CATEGORÍA
+    ============================================= */
+    const ultimosPorCat = {};
+    (await leerVotos(user)).forEach(data => {
+      const cat = data.categoria;
+      const ts  = data.ts;
+
+      if (!ultimosPorCat[cat] || ts > ultimosPorCat[cat].ts) {
+        ultimosPorCat[cat] = { voto: data.voto, ts };
+      }
+    });
+
+    if (Object.keys(ultimosPorCat).length === 0) {
+      boxSimple.innerHTML = "<p>No hay votos registrados aún.</p>";
+    } else {
+      const ul = document.createElement("ul");
+
+      Object.entries(ultimosPorCat)
+        .sort(([a],[b]) => a.localeCompare(b))
+        .forEach(([categoria, { voto }]) => {
+          const li = document.createElement("li");
+          li.textContent = `${categoria}: ${voto}`;
+          ul.appendChild(li);
+        });
+
+      boxSimple.innerHTML = "";
+      boxSimple.appendChild(ul);
+    }
+
+
+    /* ============================================
+       3) ¿Está todo vacío?
+    ============================================= */
+    const vacioSimple = boxSimple.textContent.includes("No hay votos");
+
+    emptyBox.style.display = vacioSimple ? "block" : "none";
+
+  } catch (e) {
+    console.error("Error cargando 'Tu votación':", e);
+    boxSimple.innerHTML = "<p>Error cargando tus votos.</p>";
+  }
+}
+/* ============================================
+   REFRESCAR "TU VOTACIÓN"
+============================================ */
+
+const btnRefresh = document.getElementById("tuVotacion-refresh");
+if (btnRefresh && !btnRefresh.dataset.bound) {
+  btnRefresh.dataset.bound = "1";
+  btnRefresh.addEventListener("click", cargarTuVotacion);
+}
+
+// Exponer función al window
+window.cargarTuVotacion = cargarTuVotacion;
+
+
+/* ============================================
+   CABECERAS CON IMAGEN PARA CADA CATEGORÍA
+============================================ */
+
+const DEFAULT_PLACA = "fotos/logo-moo.svg";
+
+const categoryImages = {
+  "MVP Laponia": "fotos/categorias/mvp-laponia.svg",
+  "MVP Budaviena": "fotos/categorias/mvp-budaviena.svg",
+  "MVP Zadar": "fotos/categorias/mvp-zadar.svg",
+  "MVP Pisa-Florencia": "fotos/categorias/mvp-pisaflorencia.svg",
+  "Personaje de Erasmus": "fotos/categorias/personaje.svg",
+  "Mamá o papá del grupo": "fotos/categorias/mama.svg",
+  "Palabra o frase": "fotos/categorias/palabra.svg",
+  "Vídeo": "fotos/categorias/video.svg",
+  "Foto": "fotos/categorias/foto.svg",
+  "Gracioso": "fotos/categorias/gracioso.svg",
+  "Borrachi": "fotos/categorias/borrachi.svg",
+  "Fiestero": "fotos/categorias/fiestero.svg",
+  "Frito": "fotos/categorias/frito.svg",
+  "Fail del año": "fotos/categorias/fail.svg",
+  "Mejor momento del año": "fotos/categorias/mejor.svg",
+  "Peor momento del año": "fotos/categorias/peor.svg",
+  "Putero": "fotos/categorias/putero.svg",
+  "Fomero": "fotos/categorias/fomero.svg",
+  "Funado": "fotos/categorias/funado.svg",
+  "Mensaje": "fotos/categorias/mensaje.svg",
+  "Dúo o trío": "fotos/categorias/duo.svg",
+  "Mote": "fotos/categorias/mote.svg",
+  "Cuñao": "fotos/categorias/cunao.svg"
+};
+
+
+/* ============================================
+   VOTACIÓN FINAL — 3 LOTES x 10 CATEGORÍAS
+   (igual que las nominaciones)
+============================================ */
+
+/**
+ * Aquí defines los FINALISTAS de cada categoría.
+ * Por ahora las dejo vacías para que tú pongas los 4 nominados finales
+ * de cada una (nombre + foto).
+ *
+ * Ejemplo de una categoría:
+ *
+ * "Viajero/a del año": [
+ *   { nombre: "Finalista 1", foto: "fotos/finalistas/viajero1.jpeg" },
+ *   { nombre: "Finalista 2", foto: "fotos/finalistas/viajero2.jpeg" },
+ *   { nombre: "Finalista 3", foto: "fotos/finalistas/viajero3.jpeg" },
+ *   { nombre: "Finalista 4", foto: "fotos/finalistas/viajero4.jpeg" }
+ * ],
+ */
+
+// Las 10 personas, como opciones para votar
+const PERSONAS = Object.entries(loginMap).map(([nombre, info]) => ({
+  nombre,
+  foto: `fotos/participantes/${nombre.toLowerCase()}.jpg`,
+  cara: info.avatar
+}));
+
+const CATEGORIAS_VOTACION = {
+  // En estas se puede votar a cualquiera de los 10
+  "MVP Laponia": PERSONAS,
+  "MVP Budaviena": PERSONAS,
+  "MVP Zadar": PERSONAS,
+  "MVP Pisa-Florencia": PERSONAS,
+  "Mamá o papá del grupo": PERSONAS,
+  "Gracioso": PERSONAS,
+  "Borrachi": PERSONAS,
+  "Fiestero": PERSONAS,
+  "Frito": PERSONAS,
+  "Putero": PERSONAS,
+  "Fomero": PERSONAS,
+  "Funado": PERSONAS,
+  "Cuñao": PERSONAS
+
+  // PENDIENTES de decidir las opciones: Personaje de Erasmus, Palabra o frase, Vídeo, Foto,
+  // Fail del año, Mejor y Peor momento del año, Mensaje, Dúo o trío, Mote.
+};
+
+
+/* ============================
+   LOTES PARA LA VOTACIÓN FINAL
+   (mismas 3x10 categorías que las nominaciones)
+============================ */
+
+const LOTE_VOTACION_1 = [];
+
+const LOTE_VOTACION_2 = [];
+
+const LOTE_VOTACION_3 = Object.keys(CATEGORIAS_VOTACION);   // todas a la vez
+
+
+const LOTES_VOTACION = [LOTE_VOTACION_1, LOTE_VOTACION_2, LOTE_VOTACION_3];
+
+// 👇 Lote activo de la VOTACIÓN FINAL (1, 2 o 3)
+// Cambias este número cuando quieras pasar de lote.
+const LOTE_VOTACION_ACTIVO = 3;
+
+// Devuelve el lote actual de la votación final
+function getLoteVotacionActual() {
+  return LOTE_VOTACION_ACTIVO;
+}
+
+/* ============================================
+   GENERADOR DE TARJETAS DE VOTACIÓN (POR LOTE)
+============================================ */
+
+const votacionWrapper = document.getElementById("votacionWrapper");
+const votosSeleccionados = {}; // {categoria: nombre}
+
+// cerrados = { categoria: voto } ya enviados: se ven, pero no se pueden cambiar
+function pintarVotacion(cerrados = {}) {
+  if (!votacionWrapper) return;
+
+  // Limpiar selección anterior
+  for (const cat in votosSeleccionados) {
+    delete votosSeleccionados[cat];
+  }
+
+  votacionWrapper.innerHTML = "";
+
+  const loteActual = getLoteVotacionActual();
+  const indice = loteActual - 1;
+  const categoriasDelLote = LOTES_VOTACION[indice] || [];
+
+  categoriasDelLote.forEach((categoria) => {
+    const nominados = CATEGORIAS_VOTACION[categoria];
+
+    // Si esta categoría aún no tiene finalistas definidos, la saltamos
+    if (!Array.isArray(nominados) || nominados.length === 0) return;
+
+    const votoCerrado = cerrados[categoria];
+
+    // ===== OPCIONES =====
+    const grid = document.createElement("div");
+    grid.className = "grid-nominados";
+    grid.classList.toggle("personas", nominados === PERSONAS);
+    grid.classList.toggle("cerrada", Boolean(votoCerrado));
+
+    nominados.forEach((nom) => {
+      const card = document.createElement("div");
+      card.className = "nominado";
+      card.dataset.nombre = nom.nombre;
+      card.dataset.categoria = categoria;
+
+      // --- Media (foto o vídeo) ---
+      let mediaHTML = "";
+
+      if (nom.video) {
+        mediaHTML = `
+          <video
+            src="${nom.video}"
+            poster="${nom.poster || ""}"
+            muted
+            playsinline
+            preload="metadata"
+          ></video>
+        `;
+      } else {
+        mediaHTML = `<picture><img src="${nom.cara || nom.foto}" alt=""></picture>`;
+      }
+
+      card.innerHTML = `
+        ${mediaHTML}
+        <span>${nom.nombre}</span>
+      `;
+
+      card.setAttribute("role", "button");
+      if (votoCerrado) {
+        card.setAttribute("aria-disabled", "true");
+        card.classList.toggle("selected", nom.nombre === votoCerrado);
+      } else {
+        card.tabIndex = 0;
+      }
+
+      // Botón lupa para vídeos
+      if (nom.video) {
+        const btn = document.createElement("div");
+        btn.className = "btn-expand";
+        btn.setAttribute("role","button");
+        btn.title = "Ver en grande";
+
+        btn.innerHTML = `
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242 1.656a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/>
+          </svg>
+        `;
+
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+
+          openVideoLightbox({
+            src: nom.video,
+            poster: nom.poster,
+            startAt: 0,
+            autoPlay: true
+          });
+        });
+
+        card.appendChild(btn);
+      }
+      // 🔍 Botón lupa para IMÁGENES de "Mensaje del año" (votación final)
+// 🔍 Botón lupa para IMÁGENES de "Mensaje del año" y "Foto del año" (votación final)
+if (!nom.video && (categoria === "Mensaje" || categoria === "Foto") && nom.foto) {
+        const btnZoom = document.createElement("div");
+        btnZoom.className = "btn-zoom";
+        btnZoom.setAttribute("role", "button");
+        btnZoom.setAttribute("aria-label", "Ver imagen en grande");
+        btnZoom.title = "Ver imagen en grande";
+
+        const svgNS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("width", "18");
+        svg.setAttribute("height", "18");
+        svg.setAttribute("fill", "currentColor");
+        svg.setAttribute("viewBox", "0 0 16 16");
+
+        const path = document.createElementNS(svgNS, "path");
+        path.setAttribute(
+          "d",
+          "M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242 1.656a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"
+        );
+
+        svg.appendChild(path);
+        btnZoom.appendChild(svg);
+
+        btnZoom.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openImageLightbox(nom.foto, nom.nombre);
+        });
+
+        card.appendChild(btnZoom);
+      }
+
+      // Activar controles de vídeo
+      wireLightboxForVideos(card);
+
+      // SOLO 1 voto por categoría, y si ya está enviado no se toca
+      card.addEventListener("click", () => {
+        if (votoCerrado) return;
+        const ya =card.classList.contains("selected");
+
+        // Desmarcar todos los de esa categoría
+        grid.querySelectorAll(".nominado")
+            .forEach(c => c.classList.remove("selected"));
+
+        if (ya) {
+          delete votosSeleccionados[categoria];
+        } else {
+          card.classList.add("selected");
+          votosSeleccionados[categoria] = nom.nombre;
+        }
+        trasVotar(categoria);
+      });
+
+      grid.appendChild(card);
+    });
+
+    votacionWrapper.append(crearPaso(categoria, categoryImages[categoria] || DEFAULT_PLACA, grid, votoCerrado));
+  });
+
+  // Las pantallas y la papeleta se llevan en votar.js
+  montarPasos({
+    wrapper: votacionWrapper,
+    categorias: categoriasActivas(),
+    cerrados,
+    voto: categoria => cerrados[categoria] || votosSeleccionados[categoria],
+    imagen: categoria => categoryImages[categoria] || DEFAULT_PLACA,
+    foto: (categoria, nombre) => {
+      const opcion = CATEGORIAS_VOTACION[categoria].find(o => o.nombre === nombre);
+      return opcion?.cara || opcion?.foto || opcion?.poster || "";
+    }
+  });
+}
+// Pintamos al cargar
+pintarVotacion();
+
+
+/* ============================================
+   ENVIAR LOS VOTOS
+============================================ */
+
+document.getElementById("enviarVotacion").addEventListener("click", async () => {
+  const usuario = localStorage.getItem("usuarioLogueado");
+  if (!usuario) {
+    alert("Debes iniciar sesión para votar.");
+    mostrarSeccion("login");
+    return;
+  }
+
+  const btn = document.getElementById("enviarVotacion");
+  if (btn.disabled) return;
+  btn.disabled = true;   // evita enviar dos veces
+  btn.textContent = "Enviando…";
+
+  try {
+    // Se mira otra vez qué tiene ya cerrado, por si ha votado desde otro móvil
+    const cerrados = await votosCerrados(usuario);
+    const abiertas = categoriasActivas().filter(cat => !cerrados[cat]);
+    const pendientes = abiertas.filter(cat => !votosSeleccionados[cat]);
+
+    if (pendientes.length) {
+      alert(`Te falta votar en: ${pendientes.join(", ")}`);
+      irAPaso(pendientes[0]);
+      return;
+    }
+    if (!abiertas.length) return;
+    if (!confirm("¿Enviar tus votos? Después ya no se pueden cambiar.")) return;
+
+    await guardarVotos(usuario, abiertas.map(categoria => ({ categoria, voto: votosSeleccionados[categoria] })));
+    alert("Tus votos están enviados y cerrados.");
+  } catch (err) {
+    console.error(err);
+    alert("No se han podido guardar los votos. Prueba otra vez.");
+  } finally {
+    btn.disabled = false;
+    await actualizarEstadoBotonVotacion();
+  }
+});
+
+
+/* ============================================
+   GUARDAR Y LEER VOTOS
+   Con URL_HOJA van a la hoja de Google. Sin ella, se quedan en este navegador (modo prueba).
+============================================ */
+const CLAVE_PRUEBA = "votosDePrueba";
+
+function categoriasActivas() {
+  return (LOTES_VOTACION[getLoteVotacionActual() - 1] || [])
+    .filter(cat => Array.isArray(CATEGORIAS_VOTACION[cat]) && CATEGORIAS_VOTACION[cat].length > 0);
+}
+
+// Todos los votos (solo administradores), o solo los de una persona
+async function leerVotos(usuario) {
+  if (URL_HOJA) return pedirALaHoja(usuario ? "misVotos" : "resultados");
+  const guardados = JSON.parse(localStorage.getItem(CLAVE_PRUEBA) || "[]");
+  return guardados.filter(v => !usuario || v.usuario === usuario);
+}
+
+// La hoja no deja cambiar una categoría que esa persona ya haya votado
+async function guardarVotos(usuario, votos) {
+  if (URL_HOJA) return pedirALaHoja("votar", { votos });
+  const nuevos = votos.map(v => ({ usuario, ...v, ts: Date.now() }));
+  localStorage.setItem(CLAVE_PRUEBA, JSON.stringify([...await leerVotos(), ...nuevos]));
+}
+
+async function votosCerrados(usuario) {
+  return Object.fromEntries((await leerVotos(usuario)).map(v => [v.categoria, v.voto]));
+}
+
+/* ============================================
+   LIGHTBOX DE VÍDEO (ABRIR)
+============================================ */
+
+function openVideoLightbox(arg1, title = "") {
+  const modal = document.getElementById("videoLightbox");
+  const video = document.getElementById("lightboxVideo");
+  if (!modal || !video) return;
+
+  let src, poster, startAt = 0, autoPlay = false;
+
+  if (typeof arg1 === "object" && arg1) {
+    src      = arg1.src;
+    poster   = arg1.poster || null;
+    startAt  = Number(arg1.startAt || 0);
+    autoPlay = !!arg1.autoPlay;
+    title    = arg1.title || title || "";
+  } else {
+    src = arg1;
+  }
+
+  if (!src) return;
+
+  try { video.pause(); } catch {}
+
+  video.removeAttribute("src");
+  if (poster) video.setAttribute("poster", poster);
+  else video.removeAttribute("poster");
+
+  video.src = src;
+  video.load();
+
+  modal.hidden = false;
+  document.body.style.overflow = "hidden";
+  if (title) video.setAttribute("aria-label", title);
+
+  if (startAt > 0) {
+    const onMeta = () => {
+      video.currentTime = Math.min(startAt, video.duration || startAt);
+      if (autoPlay) video.play().catch(() => {});
+      video.removeEventListener("loadedmetadata", onMeta);
+    };
+    video.addEventListener("loadedmetadata", onMeta);
+  } else if (autoPlay) {
+    video.play().catch(() => {});
+  }
+}
+
+
+
+/* ============================================
+   LIGHTBOX DE VÍDEO (CERRAR)
+============================================ */
+
+function closeVideoLightbox() {
+  const modal = document.getElementById("videoLightbox");
+  const video = document.getElementById("lightboxVideo");
+  if (!modal || !video) return;
+
+  try { video.pause(); } catch {}
+
+  video.removeAttribute("src");
+  video.removeAttribute("poster");
+  video.load();
+
+  modal.hidden = true;
+  document.body.style.overflow = "";
+}
+
+
+
+/* ============================================
+   LISTENERS DEL LIGHTBOX (X / ESC / CLIC FUERA)
+============================================ */
+
+(() => {
+  const modal = document.getElementById("videoLightbox");
+  if (!modal || modal.dataset.bound) return;
+  modal.dataset.bound = "1";
+
+  modal.addEventListener("click", e => {
+    if (e.target.id === "videoLightbox") closeVideoLightbox();
+  });
+
+  modal.querySelector(".video-modal__inner")
+    ?.addEventListener("click", e => e.stopPropagation());
+
+  modal.querySelector(".video-modal__close")
+    ?.addEventListener("click", closeVideoLightbox);
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !modal.hidden) closeVideoLightbox();
+  });
+})();
+/* =======================================================
+   LIGHTBOX GLOBAL — DELEGACIÓN PARA data-video-src
+======================================================= */
+
+document.addEventListener("click", (e) => {
+  const trigger = e.target.closest("[data-video-src]");
+  if (!trigger) return;
+
+  e.preventDefault();
+
+  const src   = trigger.getAttribute("data-video-src");
+  const title = trigger.getAttribute("aria-label") || trigger.getAttribute("title") || "";
+
+  if (src) openVideoLightbox(src, title);
+});
+
+
+/* =======================================================
+   ACTIVADOR DE LIGHTBOX PARA VIDEOS EN TARJETAS
+======================================================= */
+
+function wireLightboxForVideos(scope = document) {
+  // 1) Configuración de vídeos pequeños
+  scope.querySelectorAll(".grid-nominados .nominado video").forEach((v) => {
+    v.controls = true;
+    v.muted = true;
+    v.playsInline = true;
+    v.setAttribute("playsinline", "");
+    v.setAttribute("webkit-playsinline", "");
+    v.setAttribute("preload", "metadata");
+
+    v.addEventListener("play", () => {
+      v.muted = false;
+    });
+  });
+
+  // 2) Añadir botón “Expandir vídeo”
+  scope.querySelectorAll(".grid-nominados .nominado").forEach((card) => {
+    const v = card.querySelector("video");
+    if (!v) return;
+    if (card.querySelector(".btn-expand")) return;
+
+    const btn = document.createElement("div");
+    btn.className = "btn-expand";
+    btn.setAttribute("role", "button");
+    btn.setAttribute("tabindex", "0");
+    btn.title = "Ver en grande";
+    btn.setAttribute("aria-label", "Ver en grande");
+
+    // ICONO lupa
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg   = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("width", "18");
+    svg.setAttribute("height", "18");
+    svg.setAttribute("fill", "currentColor");
+    svg.setAttribute("viewBox", "0 0 16 16");
+
+    const path = document.createElementNS(svgNS, "path");
+    path.setAttribute(
+      "d",
+      "M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242 1.656a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"
+    );
+
+    svg.appendChild(path);
+    btn.appendChild(svg);
+
+    // Abrir lightbox de vídeo
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+
+      const wasPlaying = !v.paused && !v.ended;
+      const t       = v.currentTime || 0;
+      const src     = v.currentSrc || v.src;
+      const poster  = v.getAttribute("poster");
+
+      try { v.pause(); } catch {}
+
+      openVideoLightbox({
+        src,
+        poster,
+        startAt: t,
+        autoPlay: true,
+        sourceEl: v,
+        wasPlaying
+      });
+    });
+
+    card.appendChild(btn);
+  });
+}
+
+
+/* =======================================================
+   LIGHTBOX DE IMAGEN (Abrir + Cerrar)
+======================================================= */
+
+function openImageLightbox(src, alt = "") {
+  const modal = document.getElementById("imageLightbox");
+  const img   = document.getElementById("lightboxImage");
+  if (!modal || !img) return;
+
+  img.src = src;
+  img.alt = alt;
+
+  modal.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeImageLightbox() {
+  const modal = document.getElementById("imageLightbox");
+  const img   = document.getElementById("lightboxImage");
+  if (!modal || !img) return;
+
+  img.removeAttribute("src");
+  modal.hidden = true;
+  document.body.style.overflow = "";
+}
+
+
+/* =======================================================
+   LISTENERS: cerrar por fondo, X, ESC
+======================================================= */
+
+(() => {
+  const modal = document.getElementById("imageLightbox");
+  if (!modal) return;
+
+  modal.addEventListener("click", (e) => {
+    if (e.target.id === "imageLightbox") closeImageLightbox();
+  });
+
+  const btn = modal.querySelector(".image-modal__close");
+  if (btn) btn.addEventListener("click", closeImageLightbox);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) closeImageLightbox();
+  });
+})();
+/* ============================================================
+   ESTADO DE LA VOTACIÓN: cierra lo que ya está enviado
+============================================================ */
+let _votacionPintada = "";
+
+async function actualizarEstadoBotonVotacion() {
+  const btn = document.getElementById('enviarVotacion');
+  if (!btn) return;
+
+  const usuario = localStorage.getItem('usuarioLogueado');
+  if (!usuario) {
+    btn.disabled = true;
+    btn.textContent = "Inicia sesión para votar";
+    return;
+  }
+
+  if (URL_HOJA) {
+    btn.disabled = true;
+    btn.textContent = "Comprobando tus votos…";
+  }
+  let cerrados;
+  try {
+    cerrados = await votosCerrados(usuario);
+  } catch (err) {
+    console.error(err);
+    btn.disabled = true;
+    btn.textContent = "Sin conexión. Recarga la página";
+    return;
+  }
+  if (localStorage.getItem("usuarioLogueado") !== usuario) return;   // ha salido mientras tanto
+
+  // Solo se repinta si cambia la persona o sus votos, para no perder lo que esté marcando
+  const estado = JSON.stringify([usuario, cerrados]);
+  const reciente = _votacionPintada === "" && Object.keys(cerrados).length === 0;
+  if (estado !== _votacionPintada) {
+    if (!reciente) pintarVotacion(cerrados);
+    _votacionPintada = estado;
+  }
+
+  const todo = categoriasActivas().every(cat => cerrados[cat]);
+  btn.disabled = todo;
+  btn.textContent = todo ? "Votación cerrada" : "Enviar votación";
+}
+window.actualizarEstadoBotonVotacion = actualizarEstadoBotonVotacion;
+
+
+
+/* ============================================================
+   RESULTADOS – ADMIN
+============================================================ */
+let _cargandoResultados = false;
+
+async function cargarResultados() {
+  const contenedor = document.getElementById("tabla-resultados");
+  if (_cargandoResultados || !esAdmin()) return;
+
+  // El recuento y el dibujo están en resultados.js
+  prepararResultados({ loginMap, categoryImages, CATEGORIAS_VOTACION, DEFAULT_PLACA });
+  document.getElementById("resultados-acciones").hidden = !URL_HOJA;
+
+  if (!URL_HOJA) {
+    const ejemplo = el("button", "btn gold", "Ver un ejemplo con votos inventados");
+    ejemplo.type = "button";
+    ejemplo.addEventListener("click", () => {
+      pintarResultados(votosDeEjemplo(), contenedor);
+      contenedor.prepend(el("p", "res-aviso", "Esto es un ejemplo: los votos son inventados."));
+    });
+    const vaciar = el("button", "btn", "Borrar los votos de prueba");
+    vaciar.type = "button";
+    vaciar.addEventListener("click", async () => {
+      if (!confirm("¿Borrar los votos de prueba de este navegador?")) return;
+      localStorage.removeItem(CLAVE_PRUEBA);
+      await actualizarEstadoBotonVotacion();
+      cargarResultados();
+    });
+    pintarResultados(await leerVotos(), contenedor);
+    contenedor.prepend(el("div", "res-pendiente", [
+      el("p", "", "Modo prueba: falta conectar la hoja de Google, así que aquí solo salen los votos hechos en este navegador."),
+      el("div", "res-botones", [ejemplo, vaciar])
+    ]));
+    return;
+  }
+
+  _cargandoResultados = true;
+  contenedor.replaceChildren(el("p", "", "Cargando resultados…"));
+  try {
+    pintarResultados(await leerVotos(), contenedor);
+  } catch (error) {
+    console.error("Error cargando resultados:", error);
+    contenedor.replaceChildren(el("p", "vacio", "No se han podido cargar los votos. Mira la conexión y pulsa Actualizar."));
+  } finally {
+    _cargandoResultados = false;
+  }
+}
+
+window.cargarResultados = cargarResultados;
+document.getElementById("actualizarResultados").addEventListener("click", cargarResultados);
+
+
+
+// ===============================
+// Modal de categorías
+// ===============================
+const modalCategoria = document.getElementById("modalCategoria");
+const modalImgCat = document.getElementById("modalImagenCategoria");
+const modalDescCat = document.getElementById("modalDescripcionCategoria");
+const cerrarCat = modalCategoria.querySelector(".cerrar");
+
+document.querySelectorAll(".categoria").forEach(cat => {
+  cat.addEventListener("click", () => {
+    modalImgCat.src = cat.querySelector("img").src;
+    modalDescCat.textContent = cat.dataset.descripcion;
+    modalCategoria.style.display = "block";
+  });
+});
+
+cerrarCat.addEventListener("click", () => {
+  modalCategoria.style.display = "none";
+});
+
+window.addEventListener("click", (e) => {
+  if (e.target === modalCategoria) {
+    modalCategoria.style.display = "none";
+  }
+});
+// ===============================
+// DESCRIPCIONES DE PARTICIPANTES
+// ===============================
+const descripciones = {
+  "Pol": "Catalán borracho.",
+  "Asier": "Niño cebolla.",
+  "Manu": "El hombre que susurraba a las saunas.",
+  "Isa": "El árbol de las tinieblas.",
+  "Aimara": "La menos frita.",
+  "Burdallo": "Papi, me hago caca.",
+  "Lucas": "Las multas le tienen miedo.",
+  "Carlota": "JAJJAJAJAJAJAJAAJAJAAJAJAJAJAJAJAJAJAJAJJAJAJAJAJAJAJJAJAJAJAJAJAJAJAJAJAJAJJAJJAJAJA",
+  "Isidro": "Boniato boy.",
+  "Pepe": "Está hasta la polla de todos."
+};
+
+
+// ===============================
+// MODAL DE PARTICIPANTES
+// ===============================
+const modal = document.getElementById("modalParticipante");
+const modalImg = document.getElementById("modalImagen");
+const modalDescripcion = document.getElementById("modalDescripcion");
+const spanCerrar = document.querySelector(".cerrar");
+
+// Abrir modal al pulsar un participante
+document.querySelectorAll(".participante").forEach(part => {
+  part.addEventListener("click", () => {
+    const img = part.querySelector("img");
+    const nombre = part.querySelector("h3").innerText.trim();
+
+    modalImg.src = img.src;
+    modalDescripcion.innerText = descripciones[nombre] || "Sin descripción disponible.";
+    modal.style.display = "block";
+  });
+});
+
+// Cerrar modal con la X
+spanCerrar.onclick = () => modal.style.display = "none";
+
+// Cerrar haciendo clic fuera del modal
+window.onclick = e => {
+  if (e.target === modal) modal.style.display = "none";
+};      

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <rect width="300" height="300" fill="#0b0a08"/>
+  <circle cx="150" cy="150" r="92" fill="none" stroke="#e2b13c" stroke-width="62"/>
+  <circle cx="150" cy="150" r="109" fill="none" stroke="#0b0a08" stroke-width="7" stroke-dasharray="4 13.12"/>
+</svg>

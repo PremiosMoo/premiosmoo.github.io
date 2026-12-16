@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800"><style>.k{fill:#0b0a08}.d{fill:#211c10}.o{fill:#e2b13c}.c{fill:#ffdf8c}.m{fill:#f7f1e1}.b{fill:#8a6414}.r{fill:#d4482f}.n{fill:none}.s{stroke:none}</style><rect width="800" height="800" fill="#211c10"/><g stroke="#0b0a08" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+<path class="n" stroke="#8a6414" stroke-width="30" d="M270 -20L390 140L530 -20"/>
+<rect class="b" x="360" y="110" width="80" height="60" rx="8"/>
+<g transform="rotate(-5 400 350)"><rect class="r" x="135" y="150" width="530" height="390" rx="36"/><rect class="m" x="135" y="255" width="530" height="220"/>
+<path class="n" stroke="#f7f1e1" stroke-width="20" d="M240 205H560"/>
+<path class="n" stroke="#b3aa94" stroke-width="16" d="M200 310H420"/><path class="n" stroke="#d4482f" stroke-width="13" d="M190 325Q300 285 430 305"/>
+<path class="n" stroke-width="20" d="M195 420Q215 340 240 420Q260 345 285 420Q300 365 330 385Q350 425 315 425Q300 400 345 385Q375 360 385 420Q410 350 430 415Q450 430 480 390L500 425"/></g>
+<g transform="rotate(38 590 440)"><rect class="o" x="560" y="250" width="66" height="210" rx="10"/><path class="k" d="M560 395H626V460H560Z"/><path class="c" d="M566 460H620L606 505H580Z"/><path class="k s" d="M582 505H604L593 528Z"/></g>
+</g></svg>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PREMIOS MOO</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0a08">
+  <link rel="icon" href="fotos/logo-moo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="resultados.css">
+  <link rel="stylesheet" href="votar.css">
+</head>
+<body>
+
+  <!-- Logotipo MOO reutilizable (las dos O son medallas) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="moo" viewBox="0 0 980 300">
+      <path fill="currentColor" d="M0 300V0h96l69 136L234 0h96v300h-88V150l-77 138L88 150v150z"/>
+      <g class="medalla">
+        <circle cx="500" cy="150" r="116" fill="none" stroke="var(--medalla)" stroke-width="68"/>
+        <circle cx="500" cy="150" r="136" fill="none" stroke="var(--muesca)" stroke-width="8" stroke-dasharray="3 11.24"/>
+      </g>
+      <g class="medalla">
+        <circle cx="826" cy="150" r="116" fill="none" stroke="var(--medalla)" stroke-width="68"/>
+        <circle cx="826" cy="150" r="136" fill="none" stroke="var(--muesca)" stroke-width="8" stroke-dasharray="3 11.24"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- ===== LOGIN ===== -->
+  <section id="login" class="seccion" style="display:block;">
+    <div class="login-wrap">
+      <div class="login-media">
+        <div class="mural" aria-hidden="true">
+          <div><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg></div>
+          <div><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg></div>
+          <div><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg></div>
+          <div><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg></div>
+          <div><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg></div>
+          <div><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg></div>
+          <div><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg></div>
+          <div><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg></div>
+          <div><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg><svg viewBox="0 0 980 300"><use href="#moo"/></svg></div>
+        </div>
+        <div id="loginCollage"></div>
+      </div>
+
+      <div class="login-card">
+        <div class="login-marca">
+          <span>Premios</span>
+          <svg role="img" aria-label="MOO" viewBox="0 0 980 300"><use href="#moo"/></svg>
+        </div>
+
+        <form class="login-form" id="loginForm">
+          <div id="loginElegir">
+            <h2 class="login-pregunta">&iquest;Qui&eacute;n eres?</h2>
+            <div class="caras" id="loginCaras"></div>
+          </div>
+
+          <div id="loginClave" class="login-clave" hidden>
+            <div class="elegido">
+              <img id="elegidoFoto" src="data:," alt="">
+              <div>
+                <p class="login-pregunta" id="elegidoNombre"></p>
+                <button type="button" id="loginCambiar" class="enlace">No soy yo</button>
+              </div>
+            </div>
+            <input id="loginUser" type="text" autocomplete="username" tabindex="-1" aria-hidden="true" readonly hidden>
+            <div class="field">
+              <label for="loginPass">Tu contrase&ntilde;a</label>
+              <div class="campo-clave">
+                <input id="loginPass" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+                <button type="button" id="loginVer" class="enlace">Ver</button>
+              </div>
+            </div>
+            <p id="loginError" class="login-error" role="alert" style="display:none;">Esa no es tu contrase&ntilde;a. Prueba otra vez.</p>
+            <button id="btnLogin" type="submit" class="btn-login">Entrar a la gala</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== APP (oculta hasta iniciar sesión) ===== -->
+  <div id="appContent" style="display:none;">
+    <nav class="top" aria-label="Principal">
+      <button class="logo" type="button" onclick="mostrarSeccion('inicio')" aria-label="Premios MOO, ir a inicio">
+        <svg viewBox="0 0 980 300" aria-hidden="true"><use href="#moo"/></svg>
+      </button>
+
+      <div class="nav-actions" id="menu">
+        <button type="button" data-ir="inicio" onclick="mostrarSeccion('inicio')">Inicio</button>
+        <button type="button" data-ir="participantes" onclick="mostrarSeccion('participantes')">Participantes</button>
+        <button type="button" data-ir="categorias" onclick="mostrarSeccion('categorias')">Categorías</button>
+        <button type="button" data-ir="tu-votacion" onclick="mostrarSeccion('tu-votacion')">Tu votación</button>
+        <button type="button" data-ir="resultados" id="btnResultados" onclick="mostrarSeccion('resultados')" hidden>Resultados</button>
+        <button type="button" data-ir="votacion" class="nav-votar" onclick="mostrarSeccion('votacion')">Votar</button>
+      </div>
+
+      <button id="perfilUsuario" class="perfil-usuario" type="button" title="Cerrar sesión" style="display:none;">
+        <span id="nombreUsuario"></span>
+        <img id="avatarUsuario" src="" alt="">
+      </button>
+
+      <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    </nav>
+
+    <header class="hero seccion" id="inicio">
+      <div class="hero-inner">
+        <h1 class="hero-titulo">
+          <span class="hero-premios">Premios</span>
+          <svg class="hero-moo" role="img" aria-label="MOO" viewBox="0 0 980 300">
+            <path class="letra-m" fill="currentColor" d="M0 300V0h96l69 136L234 0h96v300h-88V150l-77 138L88 150v150z"/>
+            <g class="rueda rueda-1">
+              <circle cx="500" cy="150" r="116" fill="none" stroke="var(--medalla)" stroke-width="68"/>
+              <circle cx="500" cy="150" r="136" fill="none" stroke="var(--muesca)" stroke-width="8" stroke-dasharray="3 11.24"/>
+              <path fill="var(--muesca)" d="M500 18l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z"/>
+            </g>
+            <g class="rueda rueda-2">
+              <circle cx="826" cy="150" r="116" fill="none" stroke="var(--medalla)" stroke-width="68"/>
+              <circle cx="826" cy="150" r="136" fill="none" stroke="var(--muesca)" stroke-width="8" stroke-dasharray="3 11.24"/>
+              <path fill="var(--muesca)" d="M826 18l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z"/>
+            </g>
+          </svg>
+        </h1>
+
+        <div class="hero-pie">
+          <p class="subtitle">Un año entero de risas, fails y noches largas. Ahora toca repartir los premios, y los ganadores los eliges tú.</p>
+          <div class="cta">
+            <button class="btn gold" type="button" onclick="mostrarSeccion('votacion')">Votar ahora</button>
+            <button class="btn" type="button" onclick="mostrarSeccion('categorias')">Ver categorías</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tiras de fotos: las rellena script.js -->
+      <div class="tiras" aria-hidden="true">
+        <div class="cinta"><div><span>Premios MOO</span><i></i><span>Premios MOO</span><i></i><span>Premios MOO</span><i></i><span>Premios MOO</span><i></i><span>Premios MOO</span><i></i><span>Premios MOO</span><i></i><span>Premios MOO</span><i></i><span>Premios MOO</span><i></i><span>Premios MOO</span><i></i><span>Premios MOO</span><i></i><span>Premios MOO</span><i></i><span>Premios MOO</span><i></i><span>Premios MOO</span><i></i><span>Premios MOO</span><i></i><span>Premios MOO</span><i></i><span>Premios MOO</span><i></i></div></div>
+        <div class="hero-marquee izquierda"><div class="hero-stage"></div></div>
+        <div class="hero-marquee derecha"><div class="hero-stage"></div></div>
+      </div>
+
+      <div class="accesos">
+        <button type="button" class="acceso acceso-grande" onclick="mostrarSeccion('categorias')">
+          <img src="fotos/grupo/19.jpg" alt="" loading="lazy">
+          <span class="acceso-titulo">Las categorías</span>
+          <span class="acceso-texto">Todos los premios que se reparten en la gala.</span>
+        </button>
+        <button type="button" class="acceso" onclick="mostrarSeccion('participantes')">
+          <img src="fotos/grupo/2.jpg" alt="" loading="lazy">
+          <span class="acceso-titulo">Los participantes</span>
+          <span class="acceso-texto"><b data-contar="participante"></b> candidatos a llevárselo todo. O nada.</span>
+        </button>
+        <button type="button" class="acceso acceso-oro" onclick="mostrarSeccion('tu-votacion')">
+          <span class="acceso-titulo">Tu votación</span>
+          <span class="acceso-texto">Repasa lo que has votado antes de la gala.</span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <!-- ===== PARTICIPANTES ===== -->
+    <section id="participantes" class="seccion">
+      <div class="cabecera">
+        <h2>Participantes</h2>
+        <p>Toca a cualquiera para leer su ficha. Nadie sale bien parado.</p>
+      </div>
+      <div class="grid-participantes">
+        <div class="participante"><img loading="lazy" src="fotos/participantes/pol.jpg" alt="Pol"><h3>Pol</h3></div>
+        <div class="participante"><img loading="lazy" src="fotos/participantes/asier.jpg" alt="Asier"><h3>Asier</h3></div>
+        <div class="participante"><img loading="lazy" src="fotos/participantes/manu.jpg" alt="Manu"><h3>Manu</h3></div>
+        <div class="participante"><img loading="lazy" src="fotos/participantes/isa.jpg" alt="Isa"><h3>Isa</h3></div>
+        <div class="participante"><img loading="lazy" src="fotos/participantes/aimara.jpg" alt="Aimara"><h3>Aimara</h3></div>
+        <div class="participante"><img loading="lazy" src="fotos/participantes/burdallo.jpg" alt="Burdallo"><h3>Burdallo</h3></div>
+        <div class="participante"><img loading="lazy" src="fotos/participantes/lucas.jpg" alt="Lucas"><h3>Lucas</h3></div>
+        <div class="participante"><img loading="lazy" src="fotos/participantes/carlota.jpg" alt="Carlota"><h3>Carlota</h3></div>
+        <div class="participante"><img loading="lazy" src="fotos/participantes/isidro.jpg" alt="Isidro"><h3>Isidro</h3></div>
+        <div class="participante"><img loading="lazy" src="fotos/participantes/pepe.jpg" alt="Pepe"><h3>Pepe</h3></div>
+      </div>
+    </section>
+
+    <!-- ===== TU VOTACIÓN ===== -->
+    <section id="tu-votacion" class="seccion" style="display:none;">
+      <div class="cabecera">
+        <h2>Tu votación</h2>
+        <p id="tuVotacion-subtitle"></p>
+      </div>
+
+      <div id="tuVotacion-contenido" class="paneles">
+        <div class="panel">
+          <h3>Tus votos</h3>
+          <div id="tuVotacion-simple"></div>
+        </div>
+      </div>
+
+      <div id="tuVotacion-empty" class="vacio" style="display:none;">
+        Aún no has votado en ninguna categor&iacute;a.
+      </div>
+
+      <div class="acciones">
+        <button class="btn gold" type="button" onclick="mostrarSeccion('votacion')">Ir a votar</button>
+        <button class="btn" type="button" id="tuVotacion-refresh">Actualizar</button>
+      </div>
+    </section>
+
+    <!-- ===== CATEGORÍAS ===== -->
+    <section id="categorias" class="seccion">
+      <div class="cabecera">
+        <h2>Categorías</h2>
+        <label class="buscador">
+          <span>Buscar categoría</span>
+          <input id="buscarCategoria" type="search" placeholder="Fail, fiesta, MVP…">
+        </label>
+      </div>
+      <!-- Macrocategoría: un MVP por viaje -->
+      <div class="macro-mvp">
+        <div class="macro-texto">
+          <strong>MVP</strong>
+          <p>El premio gordo. Cuatro viajes, cuatro MVP.</p>
+        </div>
+        <div class="macro-viajes">
+          <div class="categoria" data-descripcion="Quien se salió en Laponia: el alma del viaje, incluso a veinte bajo cero."><img loading="lazy" src="fotos/categorias/mvp-laponia.svg" alt=""><h3>MVP Laponia</h3></div>
+          <div class="categoria" data-descripcion="Budapest y Viena en un mismo viaje, y una persona que estuvo a la altura en las dos."><img loading="lazy" src="fotos/categorias/mvp-budaviena.svg" alt=""><h3>MVP Budaviena</h3></div>
+          <div class="categoria" data-descripcion="Barco, mar y sol. Quien hizo que Zadar fuera Zadar."><img loading="lazy" src="fotos/categorias/mvp-zadar.svg" alt=""><h3>MVP Zadar</h3></div>
+          <div class="categoria" data-descripcion="De la torre inclinada a la cúpula de Florencia: quien más sumó en el viaje."><img loading="lazy" src="fotos/categorias/mvp-pisaflorencia.svg" alt=""><h3>MVP Pisa-Florencia</h3></div>
+        </div>
+      </div>
+
+      <div class="grid-categorias" id="gridCategorias">
+        <div class="categoria" data-descripcion="Esa persona de fuera del grupo que apareció en el Erasmus y ya no se nos olvida."><img loading="lazy" src="fotos/categorias/personaje.svg" alt=""><h3>Personaje de Erasmus</h3></div>
+        <div class="categoria" data-descripcion="Quien cuida de todos, organiza, pregunta si has llegado bien y lleva de todo en la mochila."><img loading="lazy" src="fotos/categorias/mama.svg" alt=""><h3>Mamá o papá del grupo</h3></div>
+        <div class="categoria" data-descripcion="La palabra o frase que hemos repetido hasta gastarla."><img loading="lazy" src="fotos/categorias/palabra.svg" alt=""><h3>Palabra o frase</h3></div>
+        <div class="categoria" data-descripcion="El vídeo que hemos visto mil veces y sigue haciendo gracia."><img loading="lazy" src="fotos/categorias/video.svg" alt=""><h3>Vídeo</h3></div>
+        <div class="categoria" data-descripcion="La foto más histórica del año. La que habría que enmarcar."><img loading="lazy" src="fotos/categorias/foto.svg" alt=""><h3>Foto</h3></div>
+        <div class="categoria" data-descripcion="Quien más nos ha hecho reír, queriendo o sin querer."><img loading="lazy" src="fotos/categorias/gracioso.svg" alt=""><h3>Gracioso</h3></div>
+        <div class="categoria" data-descripcion="Quien empieza con «solo una» y acaba como la jarra del dibujo."><img loading="lazy" src="fotos/categorias/borrachi.svg" alt=""><h3>Borrachi</h3></div>
+        <div class="categoria" data-descripcion="Quien nunca dice que no a un plan y siempre cierra el sitio."><img loading="lazy" src="fotos/categorias/fiestero.svg" alt=""><h3>Fiestero</h3></div>
+        <div class="categoria" data-descripcion="Quien tiene el cerebro vuelta y vuelta. Más frito que un huevo."><img loading="lazy" src="fotos/categorias/frito.svg" alt=""><h3>Frito</h3></div>
+        <div class="categoria" data-descripcion="La pinchada más gorda del año. En su momento dolió, ahora nos reímos todos."><img loading="lazy" src="fotos/categorias/fail.svg" alt=""><h3>Fail del año</h3></div>
+        <div class="categoria" data-descripcion="Ese momento que repetiríamos mañana mismo."><img loading="lazy" src="fotos/categorias/mejor.svg" alt=""><h3>Mejor momento del año</h3></div>
+        <div class="categoria" data-descripcion="El rato que nadie quiere volver a vivir, pero que todos contamos."><img loading="lazy" src="fotos/categorias/peor.svg" alt=""><h3>Peor momento del año</h3></div>
+        <div class="categoria" data-descripcion="Quien va a por todas y no perdona una noche. Con éxito o sin él."><img loading="lazy" src="fotos/categorias/putero.svg" alt=""><h3>Putero</h3></div>
+        <div class="categoria" data-descripcion="Quien no soporta perderse nada. Si hay plan, está. Si no está, sufre."><img loading="lazy" src="fotos/categorias/fomero.svg" alt=""><h3>Fomero</h3></div>
+        <div class="categoria" data-descripcion="Quien la lio tanto que acabó cancelado por el grupo."><img loading="lazy" src="fotos/categorias/funado.svg" alt=""><h3>Funado</h3></div>
+        <div class="categoria" data-descripcion="El mensaje más icónico del grupo: el que dio risa, vergüenza o pena."><img loading="lazy" src="fotos/categorias/mensaje.svg" alt=""><h3>Mensaje</h3></div>
+        <div class="categoria" data-descripcion="Los que van siempre juntos y no se separan ni para ir al baño."><img loading="lazy" src="fotos/categorias/duo.svg" alt=""><h3>Dúo o trío</h3></div>
+        <div class="categoria" data-descripcion="El mote que ya ha sustituido al nombre de verdad."><img loading="lazy" src="fotos/categorias/mote.svg" alt=""><h3>Mote</h3></div>
+        <div class="categoria" data-descripcion="Quien sabe de todo, lo consigue más barato y te lo explica sin que preguntes."><img loading="lazy" src="fotos/categorias/cunao.svg" alt=""><h3>Cuñao</h3></div>
+      </div>
+      <p id="categoriasVacias" class="vacio" hidden>Todav&iacute;a no hay categor&iacute;as. Muy pronto las ver&aacute;s aqu&iacute;.</p>
+      <p id="sinCategorias" class="vacio" hidden>No hay ninguna categoría con ese nombre.</p>
+    </section>
+
+    <!-- ===== VOTACIÓN FINAL ===== -->
+    <section id="votacion" class="seccion">
+      <h2 class="solo-lectores">Vota</h2>
+      <div class="contenido-votacion">
+        <div class="tira-pasos" id="tiraPasos" role="group" aria-label="Ir a una categor&iacute;a"></div>
+        <div id="votacionWrapper"></div>
+        <p id="votacionVacia" class="vacio" hidden>Todav&iacute;a no hay finalistas. En cuanto est&eacute;n elegidos, podr&aacute;s votar aqu&iacute;.</p>
+        <div class="barra-voto">
+          <button id="pasoAtras" class="btn" type="button">Atr&aacute;s</button>
+          <div class="progreso">
+            <span id="progresoTexto" aria-live="polite"></span>
+            <div class="progreso-pista"><div id="progresoBarra"></div></div>
+          </div>
+          <button id="pasoSiguiente" class="btn" type="button">Siguiente</button>
+          <button id="enviarVotacion" class="btn gold" type="button">Enviar votación</button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== RESULTADOS (solo organizadores) ===== -->
+    <section id="resultados" class="seccion" style="display:none;">
+      <div class="cabecera">
+        <h2>Resultados</h2>
+        <p>Solo lo veis Asier y Aimara. Ni una palabra hasta la gala.</p>
+      </div>
+      <div id="tabla-resultados"></div>
+      <div class="acciones" id="resultados-acciones" hidden>
+        <button id="actualizarResultados" class="btn gold" type="button">Actualizar</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <svg viewBox="0 0 980 300" aria-hidden="true"><use href="#moo"/></svg>
+    <p>© Premios MOO. Hecho por Iceman.</p>
+  </footer>
+
+  <!-- ===== VENTANAS ===== -->
+  <div id="modalParticipante" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalNombre">
+    <div class="modal-contenido">
+      <button class="cerrar" type="button" aria-label="Cerrar">&times;</button>
+      <img id="modalImagen" src="" alt="">
+      <div class="modal-texto">
+        <h3 id="modalNombre"></h3>
+        <p id="modalDescripcion"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalCategoria" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalNombreCategoria">
+    <div class="modal-contenido">
+      <button class="cerrar" type="button" aria-label="Cerrar">&times;</button>
+      <img id="modalImagenCategoria" src="" alt="">
+      <div class="modal-texto">
+        <h3 id="modalNombreCategoria"></h3>
+        <p id="modalDescripcionCategoria"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="videoLightbox" class="video-modal" hidden
+       onclick="if (event.target === this) window.closeVideoLightboxHard()">
+    <div class="video-modal__inner" onclick="event.stopPropagation()">
+      <button class="video-modal__close" aria-label="Cerrar" type="button"
+              onclick="window.closeVideoLightboxHard()">&times;</button>
+      <video id="lightboxVideo" controls playsinline></video>
+    </div>
+  </div>
+
+  <div id="imageLightbox" class="image-modal" hidden>
+    <div class="image-modal__inner">
+      <button class="image-modal__close" aria-label="Cerrar" type="button">&times;</button>
+      <img id="lightboxImage" alt="">
+    </div>
+  </div>
+
+  <!-- script.js: login y votos · ui.js: solo detalles visuales -->
+  <script type="module" src="script.js"></script>
+  <script type="module" src="ui.js"></script>
+</body>
+</html>

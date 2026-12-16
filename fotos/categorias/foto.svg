@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800"><style>.k{fill:#0b0a08}.d{fill:#211c10}.o{fill:#e2b13c}.c{fill:#ffdf8c}.m{fill:#f7f1e1}.b{fill:#8a6414}.r{fill:#d4482f}.n{fill:none}.s{stroke:none}</style><rect width="800" height="800" fill="#f7f1e1"/><g stroke="#0b0a08" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-12 280 330)"><rect class="c" x="120" y="120" width="290" height="350"/><rect class="b" x="150" y="150" width="230" height="230"/></g>
+<g transform="rotate(12 540 330)"><rect class="c" x="400" y="110" width="290" height="350"/><rect class="b" x="430" y="140" width="230" height="230"/></g>
+<path class="o" d="M290 270L325 210H475L510 270Z"/>
+<rect class="d" x="160" y="265" width="480" height="310" rx="40"/><path class="o" d="M160 335H640V385H160Z"/>
+<rect class="m" x="195" y="225" width="80" height="42" rx="8"/><rect class="c" x="545" y="290" width="62" height="38" rx="8"/>
+<circle class="m" cx="400" cy="430" r="122"/><circle class="k" cx="400" cy="430" r="88"/><circle class="b s" cx="400" cy="430" r="56"/><circle class="k s" cx="400" cy="430" r="30"/><circle class="m s" cx="370" cy="398" r="17"/>
+<path class="r s" d="M610 110l18 48 50 18-50 18-18 48-18-48-50-18 50-18z"/>
+</g></svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800"><style>.k{fill:#0b0a08}.d{fill:#211c10}.o{fill:#e2b13c}.c{fill:#ffdf8c}.m{fill:#f7f1e1}.b{fill:#8a6414}.r{fill:#d4482f}.n{fill:none}.s{stroke:none}</style><rect width="800" height="800" fill="#211c10"/><g stroke="#0b0a08" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+<path class="b s" d="M0 590H800V800H0Z"/>
+<g class="n" stroke="#e2b13c" stroke-width="14"><path d="M190 320L165 380M280 330L245 415M520 330L490 400M620 320L585 405M140 450L115 510M665 450L640 510M215 470L195 520M590 470L565 530"/></g>
+<path class="m" d="M190 290Q100 290 105 210Q110 145 185 145Q200 60 300 70Q370 10 460 60Q550 35 585 120Q690 115 695 205Q695 290 610 290Z"/>
+<path class="n" stroke-width="16" d="M300 165L350 185M500 165L450 185M350 245Q400 205 450 245"/><circle class="k s" cx="335" cy="205" r="13"/><circle class="k s" cx="465" cy="205" r="13"/>
+<path class="r" d="M235 600Q210 560 265 555Q280 500 340 515Q370 480 420 500Q490 480 510 530Q580 530 570 580Q620 600 570 625H260Q215 625 235 600Z"/>
+<path class="o" d="M325 515L440 320Q470 305 480 335L490 520Q410 560 325 515Z"/>
+<path class="n" stroke-width="9" d="M372 440L486 475M405 380L482 405M395 530L476 345M345 505L365 470M462 525L470 440"/>
+<circle class="m s" cx="280" cy="580" r="9"/><circle class="m s" cx="530" cy="575" r="9"/>
+</g></svg>

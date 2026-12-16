@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800"><style>.k{fill:#0b0a08}.d{fill:#211c10}.o{fill:#e2b13c}.c{fill:#ffdf8c}.m{fill:#f7f1e1}.b{fill:#8a6414}.r{fill:#d4482f}.n{fill:none}.s{stroke:none}</style><rect width="800" height="800" fill="#e2b13c"/><g stroke="#0b0a08" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+<path class="s" fill="#edc25a" d="M400 330L1500 330L1476 559ZM400 330L1405 777L1290 977ZM400 330L1136 1147L950 1283ZM400 330L740 1376L515 1424ZM400 330L285 1424L60 1376ZM400 330L-150 1283L-336 1147ZM400 330L-490 977L-605 777ZM400 330L-676 559L-700 330ZM400 330L-676 101L-605 -117ZM400 330L-490 -317L-336 -487ZM400 330L-150 -623L60 -716ZM400 330L285 -764L515 -764ZM400 330L740 -716L950 -623ZM400 330L1136 -487L1290 -317ZM400 330L1405 -117L1476 101Z"/>
+<path class="r" d="M130 820V690Q150 550 310 530H490Q650 550 670 690V820Z"/>
+<path class="c" d="M340 470H460V550L400 620L340 550Z"/><path class="m" d="M335 515L270 560L340 640L400 600ZM465 515L530 560L460 640L400 600Z"/>
+<path class="c" d="M252 320Q200 310 210 365T262 410ZM548 320Q600 310 590 365T538 410Z"/>
+<path class="c" d="M250 270Q250 120 400 120T550 270V390Q550 510 400 510T250 390Z"/>
+<path class="d" d="M250 330Q225 250 262 210Q268 270 285 300ZM550 330Q575 250 538 210Q532 270 515 300Z"/>
+<path class="k" d="M270 185H385V215Q380 255 330 255T270 205ZM415 185H530V205Q520 255 470 255T415 215Z"/><path class="n" d="M385 195H415"/>
+<path class="n" stroke-width="18" d="M295 310L370 320M430 300Q465 270 505 295"/>
+<circle class="k s" cx="335" cy="348" r="14"/><circle class="k s" cx="465" cy="345" r="14"/>
+<path class="n" stroke-width="11" d="M395 345Q370 400 410 402"/>
+<path class="k s" d="M310 435Q355 400 400 418Q445 400 490 435Q445 448 400 440Q355 448 310 435Z"/>
+<path class="n" d="M360 465Q420 490 460 455"/><path class="n" stroke-width="16" d="M445 463L560 490"/><path class="n" stroke="#f7f1e1" stroke-width="7" d="M447 464L557 489"/>
+<g class="c"><path d="M610 620V420Q610 385 637 385T664 420V530H700Q735 530 735 570V640Q735 700 670 700H640Q610 690 610 620Z"/><path class="n" stroke-width="10" d="M664 565H725M664 605H725"/></g>
+</g></svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800"><style>.k{fill:#0b0a08}.d{fill:#211c10}.o{fill:#e2b13c}.c{fill:#ffdf8c}.m{fill:#f7f1e1}.b{fill:#8a6414}.r{fill:#d4482f}.n{fill:none}.s{stroke:none}</style><rect width="800" height="800" fill="#f7f1e1"/><g stroke="#0b0a08" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+<circle class="c s" cx="390" cy="360" r="290"/>
+<g transform="rotate(10 400 380)">
+<path class="n" stroke-width="62" d="M540 280H600Q660 280 660 350V420Q660 490 600 490H540"/><path class="n" stroke="#f7f1e1" stroke-width="34" d="M540 280H600Q660 280 660 350V420Q660 490 600 490H540"/>
+<path class="o" d="M220 200H550V560Q550 600 510 600H260Q220 600 220 560Z"/>
+<path class="n" stroke="#ffdf8c" stroke-width="20" d="M262 300V540M508 300V540"/>
+<path class="m" d="M215 260Q160 250 175 195Q180 145 235 150Q250 95 315 110Q360 65 420 105Q480 75 515 125Q590 120 590 190Q595 250 545 260Q545 330 515 330Q485 330 485 265H330Q330 380 295 380Q260 380 260 265Z"/>
+<path class="n" stroke-width="16" d="M300 400L350 445M350 400L300 445M430 400L480 445M480 400L430 445"/>
+<path class="n" stroke-width="14" d="M320 510Q350 480 385 510T455 505"/><path class="r" d="M400 515Q405 575 435 560Q460 545 440 508Z"/>
+</g>
+<g class="o" stroke-width="10"><circle cx="120" cy="170" r="22"/><circle cx="90" cy="280" r="14"/><circle cx="690" cy="130" r="20"/><circle cx="140" cy="440" r="18"/></g>
+</g></svg>

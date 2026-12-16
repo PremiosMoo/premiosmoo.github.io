@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800"><style>.k{fill:#0b0a08}.d{fill:#211c10}.o{fill:#e2b13c}.c{fill:#ffdf8c}.m{fill:#f7f1e1}.b{fill:#8a6414}.r{fill:#d4482f}.n{fill:none}.s{stroke:none}</style><rect width="800" height="800" fill="#f7f1e1"/><g stroke="#0b0a08" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+<path class="c s" d="M0 560H800V800H0Z"/>
+<ellipse class="b s" cx="400" cy="590" rx="290" ry="34"/>
+<path class="o" d="M360 330Q210 330 130 500Q115 560 170 560Q270 450 375 440Z"/><path class="o" d="M440 330Q590 330 670 500Q685 560 630 560Q530 450 425 440Z"/>
+<path class="m" d="M365 420Q300 480 290 590Q330 610 365 590Q390 500 420 450Z"/><path class="o" d="M350 340Q330 480 410 610Q460 620 480 585Q430 470 455 340Z"/>
+<path class="o" d="M345 400Q335 260 375 165L362 120L425 110L428 165Q475 270 455 400Q400 430 345 400Z"/><path class="k s" d="M362 120L425 110L428 150L370 158Z"/>
+<circle class="m" cx="378" cy="300" r="26"/><circle class="m" cx="428" cy="300" r="26"/><circle class="k s" cx="382" cy="305" r="10"/><circle class="k s" cx="432" cy="305" r="10"/>
+<ellipse class="k s" cx="403" cy="365" rx="17" ry="22"/>
+<path class="r" stroke-width="10" d="M180 150l18 48 52 4-40 32 14 50-44-28-44 28 14-50-40-32 52-4zM620 130l18 48 52 4-40 32 14 50-44-28-44 28 14-50-40-32 52-4z"/>
+<path class="n" stroke-width="12" d="M520 220Q560 200 560 240M275 235Q245 220 250 260"/>
+</g></svg>
