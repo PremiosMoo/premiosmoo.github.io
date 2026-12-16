@@ -662,7 +662,8 @@ const categoryImages = {
   "Mensaje": "fotos/categorias/mensaje.svg",
   "Dúo o trío": "fotos/categorias/duo.svg",
   "Mote": "fotos/categorias/mote.svg",
-  "Cuñao": "fotos/categorias/cunao.svg"
+  "Cuñao": "fotos/categorias/cunao.svg",
+  "Cocinillas": "fotos/categorias/cocinillas.svg"
 };
 
 
@@ -708,6 +709,7 @@ const CATEGORIAS_VOTACION = {
   "Fomero": PERSONAS,
   "Funado": PERSONAS,
   "Cuñao": PERSONAS,
+  "Cocinillas": PERSONAS,
 
   // Solo texto: salen como bocadillos
   "Palabra": [
@@ -765,6 +767,18 @@ const CATEGORIAS_VOTACION = {
     { nombre: "Lucas y Manu y la obsesión de las multas", foto: "fotos/opciones/fail-8.jpg", forma: 1.498 }
   ],
 
+  "Mejor momento del año": [
+    { nombre: "Las motos de nieve", foto: "fotos/opciones/mejor-1.jpg", forma: 1.365 },
+    { nombre: "Barco Zadar", foto: "fotos/opciones/mejor-2.jpg", forma: 1.358 },
+    { nombre: "Elección de habitaciones Laponia", foto: "fotos/opciones/mejor-3.jpg", forma: 1.525 },
+    { nombre: "Juego de Budapest", foto: "fotos/opciones/mejor-4.jpg", forma: 1.331 },
+    { nombre: "Broma a Piangis", foto: "fotos/opciones/mejor-5.jpg", forma: 1.807 },
+    { nombre: "Amigo invisible", foto: "fotos/opciones/mejor-6.jpg", forma: 1.339 },
+    { nombre: "Van en Eslovenia", foto: "fotos/opciones/mejor-7.jpg", forma: 1.349 },
+    { nombre: "Isidro apareándose con un reno", foto: "fotos/opciones/mejor-8.jpg", forma: 1.516 },
+    { nombre: "Previas en Piangi", foto: "fotos/opciones/mejor-9.jpg", forma: 1.882 }
+  ],
+
   "Peor momento del año": [
     { nombre: "Esquís destructivos", foto: "fotos/opciones/peor-1.jpg", forma: 1.332 },
     { nombre: "Puta torre de mierda en Florencia", foto: "fotos/opciones/peor-2.jpg", forma: 1.874 },
@@ -813,7 +827,7 @@ const CATEGORIAS_VOTACION = {
     { nombre: "A las 3 cierran la barra a las 3", video: "videos/votar/7.mp4", poster: "videos/votar/7.jpg", forma: 0.562 }
   ]
 
-  // PENDIENTES: Personaje de Erasmus, Mejor momento del año (y Mensaje, por confirmar).
+  // PENDIENTES: Personaje de Erasmus (y Mensaje, por confirmar).
 };
 
 

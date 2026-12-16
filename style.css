@@ -484,9 +484,10 @@ main > .seccion {
 }
 .categoria img { object-position: 50% 25%; }
 
-/* Las grandes: pensado para 20 categorías (4 grandes + 16 normales, sin huecos) */
-.grid-categorias:not(.filtrando) .categoria:is(:nth-child(1), :nth-child(8), :nth-child(11), :nth-child(18)) { grid-area: span 2 / span 2; }
-.grid-categorias:not(.filtrando) .categoria:is(:nth-child(1), :nth-child(8), :nth-child(11), :nth-child(18)) h3 { font-size: clamp(1.8rem, 3.8vw, 3.6rem); }
+/* Las grandes: pensado para 21 categorías (3 grandes, 2 anchas y 16 normales, sin huecos) */
+.grid-categorias:not(.filtrando) .categoria:is(:nth-child(1), :nth-child(8), :nth-child(11)) { grid-area: span 2 / span 2; }
+.grid-categorias:not(.filtrando) .categoria:is(:nth-child(1), :nth-child(8), :nth-child(11)) h3 { font-size: clamp(1.8rem, 3.8vw, 3.6rem); }
+.grid-categorias:not(.filtrando) .categoria:is(:nth-child(18), :nth-child(19)) { grid-column: span 2; }
 
 /* Macrocategoría MVP: abre la sección a lo ancho, con un premio por viaje */
 .macro-mvp {

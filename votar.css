@@ -231,3 +231,5 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
 @media (max-width: 760px) {
   .grid-nominados.fotos.muchas .nominado:last-child:nth-child(odd) { max-width: 62%; }
 }
+/* El fondo rojo se come el rojo del aviso y de la marca */
+.paso[style*="#d4482f"] { --rojo-moo: #0b0a08; }

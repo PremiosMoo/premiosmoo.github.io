@@ -30,10 +30,11 @@ const ESTILO = {
   "Mensaje": ["¿Cuál pasará a la historia del grupo?", "#e2b13c"],
   "Dúo o trío": ["¿Quiénes no se separan ni para ir al baño?", "#f7f1e1"],
   "Mote": ["¿Cuál ha sustituido ya al nombre?", "#211c10"],
-  "Cuñao": ["¿Quién sabe de todo sin que le pregunten?", "#e2b13c"]
+  "Cuñao": ["¿Quién sabe de todo sin que le pregunten?", "#e2b13c"],
+  "Cocinillas": ["¿Quién nos salva siempre la cena?", "#d4482f"]
 };
 
-const OSCUROS = ["#211c10", "#6b4d12", "#8a6414"];
+const OSCUROS = ["#211c10", "#6b4d12", "#8a6414", "#d4482f"];
 const PAPELETA = "papeleta";
 
 const tira = document.getElementById("tiraPasos");
@@ -154,7 +155,7 @@ function pintarTira() {
     boton.setAttribute("aria-label", `${categoria}: ${voto || "sin votar"}`);
     if (aqui) {
       boton.setAttribute("aria-current", "step");
-      tira.scrollTo({ left: boton.offsetLeft - tira.clientWidth / 2 + boton.offsetWidth / 2, behavior: "smooth" });
+      tira.scrollTo({ left: boton.offsetLeft - tira.clientWidth / 2 + boton.offsetWidth / 2 });
     } else {
       boton.removeAttribute("aria-current");
     }
