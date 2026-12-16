@@ -746,12 +746,12 @@ const CATEGORIAS_VOTACION = {
 
   // "poster" es la portada; el boton de play lo abre en grande y con sonido
   "Vídeo": [
-    { nombre: "Vídeo 1", video: "videos/votar/1.mp4", poster: "videos/votar/1.jpg", forma: 1.778 },
-    { nombre: "Vídeo 2", video: "videos/votar/2.mp4", poster: "videos/votar/2.jpg", forma: 0.562 },
-    { nombre: "Vídeo 3", video: "videos/votar/3.mp4", poster: "videos/votar/3.jpg", forma: 1.761 },
-    { nombre: "Vídeo 4", video: "videos/votar/4.mp4", poster: "videos/votar/4.jpg", forma: 0.562 },
-    { nombre: "Vídeo 5", video: "videos/votar/5.mp4", poster: "videos/votar/5.jpg", forma: 0.562 },
-    { nombre: "Vídeo 6", video: "videos/votar/6.mp4", poster: "videos/votar/6.jpg", forma: 0.558 }
+    { nombre: "Locos en Zadar", video: "videos/votar/1.mp4", poster: "videos/votar/1.jpg", forma: 1.778 },
+    { nombre: "Noche dura en Morrison's", video: "videos/votar/2.mp4", poster: "videos/votar/2.jpg", forma: 0.562 },
+    { nombre: "El corro de Papá Noel", video: "videos/votar/3.mp4", poster: "videos/votar/3.jpg", forma: 1.761 },
+    { nombre: "La caída esquiando", video: "videos/votar/4.mp4", poster: "videos/votar/4.jpg", forma: 0.562 },
+    { nombre: "El somier roto", video: "videos/votar/5.mp4", poster: "videos/votar/5.jpg", forma: 0.562 },
+    { nombre: "Los piojos y Sherlock Holmes", video: "videos/votar/6.mp4", poster: "videos/votar/6.jpg", forma: 0.558 }
   ]
 
   // PENDIENTES: Personaje de Erasmus, Foto, Fail del año,
