@@ -3,8 +3,8 @@
 ============================================ */
 import {
   el, prepararResultados, pintarResultados, votosDeEjemplo, VOTOS_POR_CATEGORIA, unirVotos, separarVotos, enLetras
-} from "./resultados.js";
-import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js";
+} from "./resultados.js?v=20261217a";
+import { crearPaso, montarPasos, irAPaso, trasVotar } from "./votar.js?v=20261217a";
 
 // Enlace de la hoja de Google donde se guardan los votos (termina en /exec).
 // Si está vacío, la web va en modo prueba: los votos se quedan en este navegador.
