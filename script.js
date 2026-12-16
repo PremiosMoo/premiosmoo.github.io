@@ -723,7 +723,8 @@ const CATEGORIAS_VOTACION = {
     { nombre: "Abejas obreras", foto: "fotos/opciones/duo-3.jpg", forma: 1.324 },
     { nombre: "Osos perezosos", foto: "fotos/opciones/duo-4.jpg", forma: 0.680 },
     { nombre: "Bichotes", foto: "fotos/opciones/duo-5.jpg", forma: 1.415 },
-    { nombre: "Puntúen físico", foto: "fotos/opciones/duo-6.jpg", forma: 0.794 }
+    { nombre: "Puntúen físico", foto: "fotos/opciones/duo-6.jpg", forma: 0.794 },
+    { nombre: "Hermanos Panchos", foto: "fotos/opciones/duo-7.jpg", forma: 1.223 }
   ]
 
   // PENDIENTES: Personaje de Erasmus, Vídeo, Foto, Fail del año,
@@ -790,6 +791,7 @@ function pintarVotacion(cerrados = {}) {
     grid.className = "grid-nominados";
     grid.classList.toggle("personas", nominados === PERSONAS);
     grid.classList.toggle("fotos", nominados !== PERSONAS && nominados.some(n => n.foto || n.video));
+    grid.style.setProperty("--suma", nominados.reduce((t, n) => t + (n.forma || 1), 0));
     grid.classList.toggle("frases", nominados.every(n => !n.foto && !n.video));
     grid.classList.toggle("cerrada", Boolean(votoCerrado));
 

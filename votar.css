@@ -165,7 +165,8 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
 @media (max-width: 760px) {
   .grid-nominados.fotos { --alto: 132px; gap: 8px; }
 }
-/* Con seis fotos, que quepan en una fila en el ordenador */
+/* En el ordenador, que quepan todas en una fila si no quedan demasiado pequeñas */
 @media (min-width: 961px) {
-  .grid-nominados.fotos:has(.nominado:nth-child(6)) { --alto: min(24svh, 12.4vw); }
+  .grid-nominados.fotos:has(.nominado:nth-child(6)) { --alto: min(24svh, max(140px, (87vw - 100px) / var(--suma))); }
+  .fotos:has(.nominado:nth-child(6)) .nominado > span { padding-inline: 4px; font-size: clamp(1.05rem, 1.35vw, 1.6rem); overflow-wrap: normal; }
 }
