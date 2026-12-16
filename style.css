@@ -340,7 +340,6 @@ nav.top .nav-votar:hover { background: var(--oro-claro); color: var(--negro); }
   background: var(--carbon);
 }
 .hero-polaroid img { width: auto; height: 100%; max-width: none; }
-.hero-marquee:hover .hero-stage { animation-play-state: paused !important; }
 
 /* script.js usa estos dos nombres para mover las tiras */
 @keyframes scrollCascadaUp   { to   { transform: translateX(-50%); } }
