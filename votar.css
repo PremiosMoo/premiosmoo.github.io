@@ -173,3 +173,10 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
 /* Con siete frases o más, tres por fila */
 .grid-nominados.frases:has(.nominado:nth-child(7)) { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(8px, 1.4vw, 20px); }
 .frases:has(.nominado:nth-child(7)) .nominado > span { padding-inline: 6px; font-size: clamp(1.15rem, min(2vw, 4.2svh), 2rem); }
+/* Con nueve fotos o más: cinco por fila en el ordenador, dos en el móvil */
+.grid-nominados.fotos.muchas .nominado { flex: var(--forma) 1 0; min-width: 34%; max-width: none; }
+@media (min-width: 761px) {
+  .grid-nominados.fotos.muchas { max-width: max(720px, calc(var(--suma) / 2 * 32svh + 48px)); margin-inline: auto; }
+  .grid-nominados.fotos.muchas .nominado { min-width: 16.9%; }
+  .grid-nominados.fotos.muchas .nominado > span { font-size: clamp(1.1rem, 1.5vw, 1.6rem); }
+}

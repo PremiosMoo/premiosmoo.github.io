@@ -729,10 +729,23 @@ const CATEGORIAS_VOTACION = {
     { nombre: "Puntúen físico", foto: "fotos/opciones/duo-6.jpg", forma: 0.794 },
     { nombre: "Hermanos Panchos", foto: "fotos/opciones/duo-7.jpg", forma: 1.223 },
     { nombre: "Los risitas", foto: "fotos/opciones/duo-8.jpg", forma: 0.749 }
+  ],
+
+  "Mote": [
+    { nombre: "Bichota", foto: "fotos/opciones/mote-1.jpg", forma: 0.917 },
+    { nombre: "Coyote", foto: "fotos/opciones/mote-2.jpg", forma: 0.918 },
+    { nombre: "Hitlermara", foto: "fotos/opciones/mote-3.jpg", forma: 0.958 },
+    { nombre: "Niño cebolla", foto: "fotos/opciones/mote-4.jpg", forma: 0.909 },
+    { nombre: "Chavelita", foto: "fotos/opciones/mote-5.jpg", forma: 0.744 },
+    { nombre: "Un poco de Pepe", foto: "fotos/opciones/mote-6.jpg", forma: 0.772 },
+    { nombre: "Boniato boy", foto: "fotos/opciones/mote-7.jpg", forma: 0.640 },
+    { nombre: "Peludo", foto: "fotos/opciones/mote-8.jpg", forma: 0.901 },
+    { nombre: "Carlota Cacota", foto: "fotos/opciones/mote-9.jpg", forma: 0.910 },
+    { nombre: "César boy", foto: "fotos/opciones/mote-10.jpg", forma: 0.921 }
   ]
 
   // PENDIENTES: Personaje de Erasmus, Vídeo, Foto, Fail del año,
-  // Mejor y Peor momento del año, Mote (y Mensaje, por confirmar).
+  // Mejor y Peor momento del año (y Mensaje, por confirmar).
 };
 
 
@@ -796,6 +809,7 @@ function pintarVotacion(cerrados = {}) {
     grid.classList.toggle("personas", nominados === PERSONAS);
     grid.classList.toggle("fotos", nominados !== PERSONAS && nominados.some(n => n.foto || n.video));
     grid.style.setProperty("--suma", nominados.reduce((t, n) => t + (n.forma || 1), 0));
+    grid.classList.toggle("muchas", nominados.length > 8);
     grid.classList.toggle("frases", nominados.every(n => !n.foto && !n.video));
     grid.classList.toggle("cerrada", Boolean(votoCerrado));
 
