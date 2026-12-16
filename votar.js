@@ -64,6 +64,7 @@ export function crearPaso(categoria, imagen, opciones, votoCerrado) {
   paso.dataset.paso = categoria;
   paso.style.setProperty("--fondo", fondo);
   paso.classList.toggle("oscuro", OSCUROS.includes(fondo));
+  paso.classList.toggle("con-fotos", opciones.classList.contains("fotos"));
   return paso;
 }
 

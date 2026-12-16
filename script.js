@@ -714,10 +714,19 @@ const CATEGORIAS_VOTACION = {
     { nombre: "Fritos" },
     { nombre: "Hijaputez" },
     { nombre: "Mejor físico" }
+  ],
+
+  // Con foto: salen en grande. "forma" es ancho / alto de la foto
+  "Dúo o trío": [
+    { nombre: "Bichotas", foto: "fotos/opciones/duo-1.jpg", forma: 1.359 },
+    { nombre: "Abejas reinas", foto: "fotos/opciones/duo-2.jpg", forma: 0.784 },
+    { nombre: "Abejas obreras", foto: "fotos/opciones/duo-3.jpg", forma: 1.324 },
+    { nombre: "Osos perezosos", foto: "fotos/opciones/duo-4.jpg", forma: 0.680 },
+    { nombre: "Bichotes", foto: "fotos/opciones/duo-5.jpg", forma: 1.415 }
   ]
 
   // PENDIENTES: Personaje de Erasmus, Vídeo, Foto, Fail del año,
-  // Mejor y Peor momento del año, Dúo o trío, Mote (y Mensaje, por confirmar).
+  // Mejor y Peor momento del año, Mote (y Mensaje, por confirmar).
 };
 
 
@@ -779,6 +788,7 @@ function pintarVotacion(cerrados = {}) {
     const grid = document.createElement("div");
     grid.className = "grid-nominados";
     grid.classList.toggle("personas", nominados === PERSONAS);
+    grid.classList.toggle("fotos", nominados !== PERSONAS && nominados.some(n => n.foto || n.video));
     grid.classList.toggle("frases", nominados.every(n => !n.foto && !n.video));
     grid.classList.toggle("cerrada", Boolean(votoCerrado));
 
@@ -787,6 +797,7 @@ function pintarVotacion(cerrados = {}) {
       card.className = "nominado";
       card.dataset.nombre = nom.nombre;
       card.dataset.categoria = categoria;
+      card.style.setProperty("--forma", nom.forma || 1);
 
       // --- Media (foto o vídeo) ---
       let mediaHTML = "";
@@ -844,9 +855,8 @@ function pintarVotacion(cerrados = {}) {
 
         card.appendChild(btn);
       }
-      // 🔍 Botón lupa para IMÁGENES de "Mensaje del año" (votación final)
-// 🔍 Botón lupa para IMÁGENES de "Mensaje del año" y "Foto del año" (votación final)
-if (!nom.video && (categoria === "Mensaje" || categoria === "Foto") && nom.foto) {
+      // Lupa para ver la foto a pantalla completa
+      if (!nom.video && !nom.cara && nom.foto) {
         const btnZoom = document.createElement("div");
         btnZoom.className = "btn-zoom";
         btnZoom.setAttribute("role", "button");
@@ -874,7 +884,7 @@ if (!nom.video && (categoria === "Mensaje" || categoria === "Foto") && nom.foto)
           openImageLightbox(nom.foto, nom.nombre);
         });
 
-        card.appendChild(btnZoom);
+        card.querySelector("picture").appendChild(btnZoom);
       }
 
       // Activar controles de vídeo
