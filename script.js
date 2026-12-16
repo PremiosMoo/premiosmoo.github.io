@@ -722,7 +722,8 @@ const CATEGORIAS_VOTACION = {
     { nombre: "Abejas reinas", foto: "fotos/opciones/duo-2.jpg", forma: 0.784 },
     { nombre: "Abejas obreras", foto: "fotos/opciones/duo-3.jpg", forma: 1.324 },
     { nombre: "Osos perezosos", foto: "fotos/opciones/duo-4.jpg", forma: 0.680 },
-    { nombre: "Bichotes", foto: "fotos/opciones/duo-5.jpg", forma: 1.415 }
+    { nombre: "Bichotes", foto: "fotos/opciones/duo-5.jpg", forma: 1.415 },
+    { nombre: "Puntúen físico", foto: "fotos/opciones/duo-6.jpg", forma: 0.794 }
   ]
 
   // PENDIENTES: Personaje de Erasmus, Vídeo, Foto, Fail del año,
