@@ -724,7 +724,8 @@ const CATEGORIAS_VOTACION = {
     { nombre: "Osos perezosos", foto: "fotos/opciones/duo-4.jpg", forma: 0.680 },
     { nombre: "Bichotes", foto: "fotos/opciones/duo-5.jpg", forma: 1.415 },
     { nombre: "Puntúen físico", foto: "fotos/opciones/duo-6.jpg", forma: 0.794 },
-    { nombre: "Hermanos Panchos", foto: "fotos/opciones/duo-7.jpg", forma: 1.223 }
+    { nombre: "Hermanos Panchos", foto: "fotos/opciones/duo-7.jpg", forma: 1.223 },
+    { nombre: "Los risitas", foto: "fotos/opciones/duo-8.jpg", forma: 0.749 }
   ]
 
   // PENDIENTES: Personaje de Erasmus, Vídeo, Foto, Fail del año,
