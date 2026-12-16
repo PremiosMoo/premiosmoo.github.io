@@ -247,3 +247,8 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
 @media (min-width: 961px) {
   .grid-nominados.fotos:has(.btn-play):has(.nominado:nth-child(9)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
+/* Con diez palabras o más, cuatro por fila en el ordenador */
+@media (min-width: 961px) {
+  .grid-nominados.frases:not(.largas):has(.nominado:nth-child(10)) { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 12px; }
+  .frases:not(.largas):has(.nominado:nth-child(10)) .nominado > span { font-size: clamp(1.1rem, min(1.6vw, 4svh), 1.7rem); }
+}

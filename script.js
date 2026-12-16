@@ -718,7 +718,10 @@ const CATEGORIAS_VOTACION = {
     { nombre: "Aurilla" },
     { nombre: "Krusty Bomb" },
     { nombre: "María del MAAAR" },
-    { nombre: "Nubes con macarrones" }
+    { nombre: "Nubes con macarrones" },
+    { nombre: "Justho" },
+    { nombre: "Moo" },
+    { nombre: "Ma g" }
   ],
   "Frase": [
     { nombre: "Esto es legal" },
@@ -902,7 +905,7 @@ function pintarVotacion(cerrados = {}) {
     grid.style.setProperty("--suma", suma);
     grid.classList.toggle("muchas", nominados.length > 8 || suma > 9);
     grid.classList.toggle("frases", nominados.every(n => !n.foto && !n.video));
-    grid.classList.toggle("largas", nominados.length > 10 && nominados.every(n => !n.foto && !n.video));
+    grid.classList.toggle("largas", nominados.length > 12 && nominados.every(n => !n.foto && !n.video));
     grid.classList.toggle("cerrada", Boolean(votoCerrado));
 
     nominados.forEach((nom) => {
