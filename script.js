@@ -753,7 +753,7 @@ const CATEGORIAS_VOTACION = {
     { nombre: "Charcada histórica", foto: "fotos/opciones/foto-8.jpg", forma: 1.345 },
     { nombre: "Pareja sexy", foto: "fotos/opciones/foto-9.jpg", forma: 1.350 },
     { nombre: "Graduación + Mario gitano", foto: "fotos/opciones/foto-10.jpg", forma: 0.931 },
-    { nombre: "La abuela Isidro", foto: "fotos/opciones/foto-11.jpg", forma: 1.049 }
+    { nombre: "La abuela Isidro", foto: "fotos/opciones/foto-abuela.jpg", forma: 0.597 }
   ],
 
   "Fail del año": [

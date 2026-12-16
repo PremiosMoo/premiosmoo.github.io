@@ -239,3 +239,7 @@ main > #votacion { min-height: 0; padding-top: calc(var(--nav) + 14px); padding-
   .grid-nominados.fotos:has(.btn-play) .nominado { max-width: none; }
   .fotos:has(.btn-play) .nominado img { aspect-ratio: auto; height: clamp(120px, 21svh, 260px); object-position: 50% 35%; }
 }
+/* Una foto muy alta no debe estirar a las de su fila */
+@media (min-width: 761px) {
+  .grid-nominados.fotos.muchas:has(.nominado:nth-child(11)) { align-items: flex-start; }
+}
